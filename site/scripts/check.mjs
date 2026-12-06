@@ -25,9 +25,11 @@ for (const route of routes) routeHtml.set(route, await readFile(resolve(root, 'd
 const selectedWork = html => html.match(/<section\b(?=[^>]*\bid="work")[^>]*>[\s\S]*?<\/section>/)?.[0];
 const originalWork = selectedWork(originalPages['/']);
 assert.ok(originalWork, 'V1 Selected work exists');
-// Selected work keeps its cases; since 2026-11-13 (Sergio) the posts are shown as premium cards without "Behind the number".
+// Since Louis's Round 2 (2026-12-02), Home shows every case study as one wall, without the old 330K/605K cards.
 const promotedWork = selectedWork(routeHtml.get('/'));
-assert.ok(promotedWork && /Higgsfield/.test(promotedWork) && /InVideo/.test(promotedWork) && /class="lg-card"/.test(promotedWork) && !/Behind the number/.test(promotedWork), 'Home keeps Selected work with premium post cards');
+const { receiptCases } = await import('../src/receipts-wall.mjs');
+assert.ok(promotedWork && receiptCases.every(item => promotedWork.includes(`rx-case--${item.id}`)) && !/InVideo|330,043|605,574|Selected work|Good work gets noticed/i.test(promotedWork), 'Home shows every case study in The receipts');
+for (const item of receiptCases) for (const s of item.shots) await stat(resolve(root, 'public', s.img.slice(1)));
 for (const route of routes) {
   const version = routeHtml.get(route);
   assert.match(version, /data-version="v2"/);

@@ -465,3 +465,44 @@ body[data-version=v2] .process-grid h3{margin-top:0}
 .footer-legal a { color: var(--muted); transition: color .2s ease; }
 .footer-legal a:hover { color: var(--acid); }
 @media (max-width: 650px) { .legal-page { padding: 50px 0 70px; } .legal-body { font-size: 16px; } }
+
+/* Louis, Homepage Round 2 (2026-12-02) */
+.hero-sub { max-width: 520px; }
+.hero-actions--pair { display: grid !important; grid-template-columns: 1.15fr 1fr; gap: 12px !important; width: min(100%, 480px); align-items: stretch; }
+.hero-actions--pair > .button { justify-content: space-between; min-height: 56px; }
+.hero-actions--pair .hero-proof { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 22px !important; border: 1px solid #dbe8c733 !important; border-radius: 999px; background: #0d120bb3; color: #e8eddf; }
+.hero-actions--pair .hero-proof::before, .hero-actions--pair .hero-proof::after { display: none !important; }
+.hero-actions--pair .hero-proof:hover { border-color: var(--acid) !important; }
+.hero-actions--pair .hero-proof span { color: var(--acid); }
+@media (max-width: 460px) { .hero-actions--pair { grid-template-columns: 1fr; } }
+body[data-version=v2] .sx-trusted { margin-top: 56px; }
+body[data-version=v2] .v2-owned { margin-top: 56px; }
+.v2-owned-heading { margin-bottom: 28px; }
+
+.rx-wall { padding-block: 120px 40px; }
+.rx-wall > h2 { font: 900 clamp(40px, 6vw, 92px)/1 var(--display); letter-spacing: -.03em; margin: 0 0 48px; text-transform: uppercase; }
+.rx-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.rx-case { grid-column: span 3; display: flex; flex-direction: column; gap: 22px; padding: 26px; border: 1px solid #d5eea22a; border-radius: 22px; background: linear-gradient(180deg, #141b11, #0d120b); }
+.rx-case--artisan { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(260px, .8fr) 1.6fr; align-items: center; gap: 40px; padding: 36px; background: radial-gradient(ellipse at 0 0, #baff0018, transparent 60%), linear-gradient(180deg, #141b11, #0d120b); }
+.rx-client { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 18px; }
+.rx-client b { font: 800 20px/1.1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.rx-client span { color: #9fae92; font-size: 13px; }
+.rx-figure { display: grid; gap: 6px; margin: 0; }
+.rx-figure strong { font: 600 clamp(54px, 5.6vw, 84px)/.95 var(--font); color: var(--acid); letter-spacing: -.06em; }
+.rx-case--artisan .rx-figure strong { font-size: clamp(80px, 9vw, 140px); }
+.rx-figure span { color: #dfe7d4; font-size: 15px; }
+.rx-details { list-style: none; padding: 16px 0 0; margin: 18px 0 0; border-top: 1px solid #d5eea21f; display: grid; gap: 8px; color: #c7d2bb; font-size: 14px; line-height: 1.45; }
+.rx-details li::before { content: '↗ '; color: var(--acid); }
+.rx-media { display: grid; gap: 10px; margin-top: auto; }
+.rx-media--3 { grid-template-columns: repeat(3, 1fr); }
+.rx-media--2 { grid-template-columns: 1fr 1fr; max-width: 78%; }
+.rx-shot { position: relative; display: block; overflow: hidden; border-radius: 12px; border: 1px solid #ffffff14; background: #0a0d09; }
+.rx-shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; transition: transform .5s ease; }
+.rx-media--2 .rx-shot img { background: #fff; }
+.rx-shot span { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: #0a0d09d9; color: #e8eddf; font-size: 10px; letter-spacing: .04em; }
+.rx-shot:hover img { transform: scale(1.03); }
+.rx-case--artisan .rx-media { margin-top: 0; }
+@media (max-width: 1000px) { .rx-case--artisan { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 650px) { .rx-wall { padding-block: 72px 24px; } .rx-grid { grid-template-columns: 1fr; } .rx-case, .rx-case--artisan { grid-column: 1 / -1; padding: 22px; } body[data-version=v2] .sx-trusted, body[data-version=v2] .v2-owned { margin-top: 32px; } }
+/* The mobile menu styles every bare nav; the footer's legal links stay in the footer. */
+.footer-legal { position: static !important; background: none !important; border: 0 !important; }
