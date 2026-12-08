@@ -542,3 +542,18 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
 @media (prefers-reduced-motion: reduce) { .rx-post, .rx-badge, .rx-shine { animation: none; } .rx-track { scroll-behavior: auto; } }
 @media (max-width: 1100px) { .rx-case { grid-column: 1 / -1; } }
 @media (max-width: 650px) { .rx-wall { padding-block: 72px 24px; } .rx-grid { grid-template-columns: 1fr; } .rx-case, .rx-case--artisan { grid-template-columns: minmax(0, 1fr); } .rx-copy { padding: 24px 22px; } .rx-art { border-left: 0; border-top: 1px solid #d5eea21a; padding: 34px 18px 22px; } .rx-post, .rx-case--artisan .rx-post { width: min(80%, 290px); } body[data-version=v2] .sx-trusted, body[data-version=v2] .v2-owned { margin-top: 32px; } }
+/* Artisan: all three posts side by side on desktop, top post in front (Sergio, 2026-12-08) */
+.rx-art--lead { padding: 48px 24px; }
+.rx-art--lead > .rx-art--carousel { display: none; padding: 0; background: none; border: 0; }
+.rx-fan { display: flex; align-items: center; justify-content: center; width: 100%; }
+.rx-case--artisan .rx-fan-card { flex: 0 0 auto; width: clamp(170px, 15vw, 230px); margin: 0 -8px; transform: rotate(-5deg) translateY(14px) scale(.92); z-index: 1; animation: none; background: linear-gradient(160deg, #d5eea255, #d5eea218); box-shadow: 0 24px 60px #000b; }
+.rx-case--artisan .rx-fan-card:last-child { transform: rotate(5deg) translateY(14px) scale(.92); }
+.rx-case--artisan .rx-fan-card.is-top { order: 0; width: clamp(200px, 18vw, 270px); transform: rotate(0deg); z-index: 2; animation: lg-spin 6s linear infinite; background: conic-gradient(from var(--lg-angle, 0deg), #d0ff00, #7dffd4, #fff6b3, #d0ff00, #2a3a12, #d0ff00); box-shadow: 0 0 0 1px #0b0c09, 0 0 40px #d0ff0040, 0 30px 70px #000c; }
+.rx-fan-card:nth-child(2) { order: -1; }
+.rx-fan-card.is-top { order: 0; }
+.rx-fan-card:nth-child(3) { order: 1; }
+.rx-case--artisan:hover .rx-fan-card { transform: rotate(-3deg) translateY(6px) scale(.94); margin: 0 4px; }
+.rx-case--artisan:hover .rx-fan-card:last-child { transform: rotate(3deg) translateY(6px) scale(.94); }
+.rx-case--artisan:hover .rx-fan-card.is-top { transform: translateY(-6px); }
+.rx-fan-card .rx-post-top b { font-size: 11px; }
+@media (max-width: 650px) { .rx-fan { display: none; } .rx-art--lead { padding: 0; } .rx-art--lead > .rx-art--carousel { display: flex; } }
