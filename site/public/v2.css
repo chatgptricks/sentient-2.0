@@ -557,3 +557,22 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
 .rx-case--artisan:hover .rx-fan-card.is-top { transform: translateY(-6px); }
 .rx-fan-card .rx-post-top b { font-size: 11px; }
 @media (max-width: 650px) { .rx-fan { display: none; } .rx-art--lead { padding: 0; } .rx-art--lead > .rx-art--carousel { display: flex; } }
+/* Receipts, cleaner cards (Sergio, 2026-12-08): no outer box; a compact copy panel with the post
+   card overlapping it on the right, and the arrows in a tab under the post. Artisan keeps its layout. */
+.rx-case:not(.rx-case--artisan) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 18px 0; border: 0; border-radius: 0; overflow: visible; background: none; }
+.rx-case:not(.rx-case--artisan) .rx-copy { position: relative; z-index: 1; margin-right: -44px; padding: 30px 72px 30px 30px; border: 1px solid #d5eea21f; border-radius: 26px; background: linear-gradient(180deg, #161d13, #10150d); box-shadow: 0 30px 70px #0008; }
+.rx-case:not(.rx-case--artisan) .rx-copy .rx-cta { margin-top: 26px; }
+.rx-case:not(.rx-case--artisan) .rx-art { z-index: 2; gap: 0; padding: 0; border: 0; background: none; }
+.rx-case:not(.rx-case--artisan) .rx-post, .rx-case:not(.rx-case--artisan):nth-child(even) .rx-post { width: clamp(230px, 19vw, 280px); transform: none; }
+.rx-case:not(.rx-case--artisan):hover .rx-post { transform: translateY(-4px); }
+.rx-case:not(.rx-case--artisan) .rx-nav { position: relative; z-index: -1; width: 86%; justify-content: center; margin-top: -16px; padding: 30px 20px 16px; border: 1px solid #d5eea21f; border-top: 0; border-radius: 0 0 24px 24px; background: #10150d; }
+.rx-client b { font-size: 30px; }
+.rx-client span { font-size: 15px; }
+.rx-figure span { font-size: 20px; }
+@media (max-width: 650px) {
+  .rx-case:not(.rx-case--artisan) { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+  .rx-case:not(.rx-case--artisan) .rx-copy { margin: 0 0 -26px; padding: 24px 22px 50px; }
+  .rx-case:not(.rx-case--artisan) .rx-post, .rx-case:not(.rx-case--artisan):nth-child(even) .rx-post { width: min(80%, 290px); }
+  .rx-client b { font-size: 26px; }
+  .rx-figure span { font-size: 18px; }
+}
