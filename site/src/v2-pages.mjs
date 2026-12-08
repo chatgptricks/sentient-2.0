@@ -145,9 +145,9 @@ export function createV2Pages(originalPages, { primary = false } = {}) {
     }
     html = html.replace('</head>', '<link rel="sentient-api" href="/comments-config.json"></head>');
     // Louis, Round 2 (2026-12-02): every case study on Home, as one wall.
-    if (protectedWork) html = html.replace(workMarker, receiptsWall());
-    // Home testimonials sit under "The receipts" (Sergio, 2026-11-16).
-    if (page === 'home') html = html.replace('<section class="contact-wrap', () => `<section class="sx-section shell sx-testimonials" id="testimonials" aria-labelledby="testimonials-title"><div class="section-heading"><div><span class="eyebrow">TESTIMONIALS</span><h2 id="testimonials-title">What our <em>clients say.</em></h2></div></div>${testimonialsStrip()}</section>` + '<section class="contact-wrap');
+    // Home testimonials sit right above "The receipts", so the wall can grow into a long scroll (Sergio, 2026-12-08).
+    const homeTestimonials = page === 'home' ? `<section class="sx-section shell sx-testimonials" id="testimonials" aria-labelledby="testimonials-title"><div class="section-heading"><div><span class="eyebrow">TESTIMONIALS</span><h2 id="testimonials-title">What our <em>clients say.</em></h2></div></div>${testimonialsStrip()}</section>` : '';
+    if (protectedWork) html = html.replace(workMarker, () => homeTestimonials + receiptsWall());
     return [primary ? route : v2Route(route), html];
   }));
 }

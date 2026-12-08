@@ -506,3 +506,12 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
 @media (max-width: 650px) { .rx-wall { padding-block: 72px 24px; } .rx-grid { grid-template-columns: 1fr; } .rx-case, .rx-case--artisan { grid-column: 1 / -1; padding: 22px; } body[data-version=v2] .sx-trusted, body[data-version=v2] .v2-owned { margin-top: 32px; } }
 /* The mobile menu styles every bare nav; the footer's legal links stay in the footer. */
 .footer-legal { position: static !important; background: none !important; border: 0 !important; }
+/* Receipts: service tag + per-case CTA (Sergio, 2026-12-08) */
+.rx-tag { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid; }
+.rx-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.rx-tag--launch { color: var(--acid); border-color: #baff0055; background: #baff0012; }
+.rx-tag--growth { color: #9fd8ff; border-color: #9fd8ff55; background: #9fd8ff12; }
+.rx-tag:hover { filter: brightness(1.2); }
+.rx-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 11px 18px; border-radius: 999px; background: var(--acid); color: #0a0d09; font-weight: 700; font-size: 14px; text-decoration: none; transition: transform .2s ease; }
+.rx-cta:hover { transform: translateY(-1px); }
+.rx-copy { display: flex; flex-direction: column; align-items: flex-start; }
