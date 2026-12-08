@@ -576,3 +576,32 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
   .rx-client b { font-size: 26px; }
   .rx-figure span { font-size: 18px; }
 }
+/* Artisan, slimmer (Sergio, 2026-12-08): same language as the other cards. A wide, short copy panel
+   (figure on the left, results + CTA on the right) with the three posts overlapping its right edge. */
+.rx-case--artisan { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 10px 0 26px; border: 0; border-radius: 0; overflow: visible; background: none; }
+.rx-case--artisan .rx-copy { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tag details" "client details" "fig cta"; column-gap: 48px; align-items: end; margin-right: -70px; padding: 34px 110px 34px 34px; border: 1px solid #d5eea21f; border-radius: 26px; background: radial-gradient(ellipse at 0 0, #baff0014, transparent 60%), linear-gradient(180deg, #161d13, #10150d); box-shadow: 0 30px 70px #0008; }
+.rx-case--artisan .rx-tag { grid-area: tag; justify-self: start; }
+.rx-case--artisan .rx-client { grid-area: client; margin-bottom: 8px; }
+.rx-case--artisan .rx-figure { grid-area: fig; margin: 0; }
+.rx-case--artisan .rx-figure strong { font-size: clamp(76px, 7.5vw, 112px); }
+.rx-case--artisan .rx-details { grid-area: details; align-self: end; margin: 0; padding: 0 0 0 20px; border-top: 0; border-left: 1px solid #d5eea21f; font-size: 15px; }
+.rx-case--artisan .rx-copy .rx-cta { grid-area: cta; justify-self: start; align-self: end; margin: 0 0 6px; }
+.rx-case--artisan .rx-art--lead { z-index: 2; padding: 0; border: 0; background: none; }
+.rx-case--artisan .rx-fan-card { width: clamp(150px, 12.5vw, 190px); margin: 0 -14px; transform: rotate(-5deg) translateY(10px) scale(.94); }
+.rx-case--artisan .rx-fan-card:last-child { transform: rotate(5deg) translateY(10px) scale(.94); }
+.rx-case--artisan .rx-fan-card.is-top { width: clamp(180px, 15vw, 225px); transform: none; }
+.rx-case--artisan:hover .rx-fan-card { margin: 0 -4px; transform: rotate(-3deg) translateY(4px) scale(.96); }
+.rx-case--artisan:hover .rx-fan-card:last-child { transform: rotate(3deg) translateY(4px) scale(.96); }
+.rx-case--artisan:hover .rx-fan-card.is-top { transform: translateY(-4px); }
+.rx-case--artisan .rx-fan-card .rx-post-top { padding: 8px 10px; }
+.rx-case--artisan .rx-fan-card .rx-post-foot { padding: 8px 10px 10px; }
+@media (max-width: 1100px) { .rx-case--artisan .rx-copy { grid-template-columns: 1fr; grid-template-areas: "tag" "client" "fig" "details" "cta"; row-gap: 0; } .rx-case--artisan .rx-details { margin: 18px 0 22px; padding: 14px 0 0; border-left: 0; border-top: 1px solid #d5eea21f; } }
+@media (max-width: 650px) {
+  .rx-case--artisan { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+  .rx-case--artisan .rx-copy { margin: 0 0 -26px; padding: 24px 22px 50px; }
+  .rx-case--artisan .rx-art--carousel .rx-post { width: min(80%, 290px); transform: none; }
+  .rx-case--artisan .rx-art--carousel .rx-nav { position: relative; z-index: -1; width: 86%; justify-content: center; margin-top: -16px; padding: 30px 20px 16px; border: 1px solid #d5eea21f; border-top: 0; border-radius: 0 0 24px 24px; background: #10150d; }
+  .rx-case--artisan .rx-art--carousel { gap: 0; position: relative; z-index: 2; width: 100%; min-width: 0; }
+  .rx-case--artisan .rx-art--lead { min-width: 0; }
+}
+@media (min-width: 651px) { .rx-case--artisan .rx-fan { padding: 0 22px 0 8px; } }
