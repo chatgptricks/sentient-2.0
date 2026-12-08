@@ -5,25 +5,28 @@
 // Magic Patterns: decks/launch-amplification case slides.
 import { escapeHtml as e } from './social-meta.mjs';
 
-const ig = (code, alt) => ({ img: `/assets/v2/growth/posts/${code}.jpg`, url: `https://www.instagram.com/p/${code}/`, platform: 'Instagram', alt, w: 720, h: 900 });
-const shot = (img, url, platform, alt) => ({ img: `/assets/v2/launch/${img}`, url, platform, alt, w: 568, h: 620 });
+// Each post: who published it, and its public likes where we have them (SentientDash, 2026-11-13,
+// same numbers as the Growth page). The first post of every case is its top post.
+const U = '/assets/universe/avatar-', W = '/assets/v2/launch/wall/';
+const ig = (code, handle, alt, likes) => ({ img: `/assets/v2/growth/posts/${code}.jpg`, url: `https://www.instagram.com/p/${code}/`, platform: 'Instagram', name: handle, avatar: ['chatgptricks', 'ingenia.ai'].includes(handle) ? `${U}${handle}.jpg` : '', alt, likes, w: 720, h: 900 });
+const shot = (img, url, platform, name, avatar, alt) => ({ img: `/assets/v2/launch/${img}`, url, platform, name, avatar: `${W}${avatar}`, alt, w: 568, h: 620 });
 
 export const receiptCases = [
   { id: 'artisan', service: 'growth', client: 'Artisan', context: '“Stop Hiring Humans” campaign', big: '1B+', label: 'impressions',
     details: ['$2M+ new ARR', 'Brand recognition in San Francisco up from 5% to 70%'],
-    shots: [ig('DD6x4v4xHyn', 'Post about Artisan’s “Stop Hiring Humans” campaign on @chatgptricks'), ig('DDjBmpLJBlq', 'Artisan campaign post'), ig('DIWJYSwSl2J', 'Artisan campaign post')] },
+    shots: [ig('DD6x4v4xHyn', 'chatgptricks', 'Post about Artisan’s “Stop Hiring Humans” campaign on @chatgptricks', 10921), ig('DDjBmpLJBlq', 'airesearches', 'Artisan campaign post'), ig('DIWJYSwSl2J', 'artificialintelligenceee', 'Artisan campaign post')] },
   { id: 'higgsfield', service: 'growth', client: 'Higgsfield', big: '150M+', label: 'views', details: [],
-    shots: [ig('DWl7nJhjZgh', 'Higgsfield campaign post'), ig('DeZ7YfHJsoC', 'Higgsfield campaign post'), ig('DdZz14knWs5', 'Higgsfield campaign post')] },
+    shots: [ig('DWl7nJhjZgh', 'ingenia.ai', 'Higgsfield campaign post', 832416), ig('DeZ7YfHJsoC', 'ingenia.ai', 'Higgsfield campaign post', 557430), ig('DdZz14knWs5', 'chatgptricks', 'Higgsfield campaign post', 18792)] },
   { id: 'abacus', service: 'growth', client: 'Abacus', big: '50M+', label: 'views', details: [],
-    shots: [ig('DJWvGUITmGI', 'Abacus campaign post'), ig('DG3NY12vVW8', 'Abacus campaign post'), ig('DVh2jCkgHFC', 'Abacus campaign post')] },
+    shots: [ig('DJWvGUITmGI', 'chatgptricks', 'Abacus campaign post', 10696), ig('DG3NY12vVW8', 'chatgptricks', 'Abacus campaign post', 10319), ig('DVh2jCkgHFC', 'chatgptricks', 'Abacus campaign post', 5714)] },
   { id: 'openai', service: 'growth', client: 'OpenAI', context: 'Partnerships', big: '15M+', label: 'views through partnerships', details: [],
-    shots: [ig('DJ_sxdnAa40', 'OpenAI partnership post'), ig('DNlYktOp8R3', 'OpenAI partnership post'), ig('DMI1FPEvsps', 'OpenAI partnership post')] },
+    shots: [ig('DJ_sxdnAa40', 'chatgptricks', 'OpenAI partnership post', 32990), ig('DNlYktOp8R3', 'chatgptricks', 'OpenAI partnership post', 13112), ig('DMI1FPEvsps', 'chatgptricks', 'OpenAI partnership post', 2028)] },
   { id: 'lotus', service: 'launch', client: 'Lotus AI', context: 'Funding announcement', big: '8.4M', label: 'views across X and LinkedIn', details: ['50,000+ sign-ups'],
-    shots: [shot('kj.png', 'https://x.com/kjdhaliwal/status/2018731342113247533', 'X', 'KJ Dhaliwal announcing Lotus AI’s round on X'), shot('li_kj.png', 'https://www.linkedin.com/posts/kjdhaliwal_today-were-announcing-that-lotus-health-ugcPost-7424499279899324433-TmVA/', 'LinkedIn', 'The same announcement on LinkedIn')] },
+    shots: [shot('kj.png', 'https://x.com/kjdhaliwal/status/2018731342113247533', 'X', 'KJ Dhaliwal', 'kj-avatar.jpg', 'KJ Dhaliwal announcing Lotus AI’s round on X'), shot('li_kj.png', 'https://www.linkedin.com/posts/kjdhaliwal_today-were-announcing-that-lotus-health-ugcPost-7424499279899324433-TmVA/', 'LinkedIn', 'KJ Dhaliwal', 'li-kj-avatar.jpg', 'The same announcement on LinkedIn')] },
   { id: 'decart', service: 'launch', client: 'Decart', context: 'Lucy 2.5 launch', big: '6.6M', label: 'views across X and LinkedIn', details: ['5,000+ sign-ups'],
-    shots: [shot('decart.png', 'https://x.com/DecartAI/status/2077801728213156044', 'X', 'Decart introducing Lucy 2.5 on X'), shot('li_decart.png', 'https://www.linkedin.com/posts/kfir-aberman-502703131_today-at-decart-were-introducing-lucy-ugcPost-7483894835591004160-rlkk/', 'LinkedIn', 'The Lucy launch on LinkedIn')] },
+    shots: [shot('decart.png', 'https://x.com/DecartAI/status/2077801728213156044', 'X', 'Decart', 'decart-avatar.jpg', 'Decart introducing Lucy 2.5 on X'), shot('li_decart.png', 'https://www.linkedin.com/posts/kfir-aberman-502703131_today-at-decart-were-introducing-lucy-ugcPost-7483894835591004160-rlkk/', 'LinkedIn', 'Kfir Aberman', 'li-decart-avatar.jpg', 'The Lucy launch on LinkedIn')] },
   { id: 'magic-patterns', service: 'launch', client: 'Magic Patterns', context: 'MagicOS launch', big: '1.3M+', label: 'views on X', details: ['390x the founder’s usual post views'],
-    shots: [shot('alex.png', 'https://x.com/alexdanilowicz/status/2110030443466940671', 'X', 'Alex Danilowicz launching MagicOS on X'), shot('li_alex.png', 'https://www.linkedin.com/feed/update/urn:li:activity:7515795582733672448/', 'LinkedIn', 'The MagicOS launch on LinkedIn')] },
+    shots: [shot('alex.png', 'https://x.com/alexdanilowicz/status/2110030443466940671', 'X', 'Alex Danilowicz', 'alex-avatar.jpg', 'Alex Danilowicz launching MagicOS on X'), shot('li_alex.png', 'https://www.linkedin.com/feed/update/urn:li:activity:7515795582733672448/', 'LinkedIn', 'Alex Danilowicz', 'li-alex-avatar.jpg', 'The MagicOS launch on LinkedIn')] },
 ];
 
 // Which service each case was: Growth = Instagram creator campaigns (standard-campaigns deck),
@@ -32,7 +35,10 @@ const services = { growth: { label: 'Growth campaign', href: '/growth-campaigns'
 const tag = item => { const s = services[item.service]; return `<a class="rx-tag rx-tag--${item.service}" href="${s.href}">${s.label}</a>`; };
 const cta = item => `<a class="rx-cta" href="#contact" data-cta-case="${e(item.id)}">Get results like ${e(item.client)} <span aria-hidden="true">→</span></a>`;
 
-const media = item => `<div class="rx-media rx-media--${item.shots.length}">${item.shots.map(s => `<a class="rx-shot" href="${e(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${e(item.client)} post on ${s.platform}"><img src="${e(s.img)}" alt="${e(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy"><span>${s.platform}</span></a>`).join('')}</div>`;
-const card = item => `<article class="rx-case rx-case--${item.id}"><div class="rx-copy">${tag(item)}<p class="rx-client"><b>${e(item.client)}</b>${item.context ? `<span>${e(item.context)}</span>` : ''}</p><p class="rx-figure"><strong>${e(item.big)}</strong><span>${e(item.label)}</span></p>${item.details.length ? `<ul class="rx-details">${item.details.map(d => `<li>${e(d)}</li>`).join('')}</ul>` : ''}${cta(item)}</div>${media(item)}</article>`;
+const n = v => v.toLocaleString('en-US');
+const head = (s, top) => `<span class="rx-post-top">${s.avatar ? `<img src="${e(s.avatar)}" alt="" width="30" height="30" loading="lazy">` : `<i aria-hidden="true">${e(s.name[0].toUpperCase())}</i>`}<span><b>${e(s.name)}</b><small>${s.platform}</small></span>${top ? '<em class="rx-badge">✦ Top post</em>' : ''}</span>`;
+const slide = (item, s, i) => `<a class="rx-slide${s.platform === 'Instagram' ? '' : ' rx-slide--light'}" href="${e(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${e(item.client)} post by ${e(s.name)} on ${s.platform}">${head(s, i === 0)}<span class="rx-post-media"><img src="${e(s.img)}" alt="${e(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy"></span><span class="rx-post-foot">${s.likes ? `<b>${n(s.likes)}</b> likes` : `See it on ${s.platform}`}<span aria-hidden="true">↗</span></span></a>`;
+const art = item => `<div class="rx-art"><div class="rx-post"><div class="rx-track" data-rx-track tabindex="0" aria-label="${e(item.client)} posts">${item.shots.map((s, i) => slide(item, s, i)).join('')}</div><span class="rx-shine" aria-hidden="true"></span></div>${item.shots.length > 1 ? `<div class="rx-nav"><button type="button" class="rx-arrow" data-rx-prev aria-label="Previous ${e(item.client)} post">←</button><span class="rx-dots">${item.shots.map((_, i) => `<i${i ? '' : ' class="is-on"'}></i>`).join('')}</span><button type="button" class="rx-arrow" data-rx-next aria-label="Next ${e(item.client)} post">→</button></div>` : ''}</div>`;
+const card = item => `<article class="rx-case rx-case--${item.id} rx-case--svc-${item.service}"><div class="rx-copy">${tag(item)}<p class="rx-client"><b>${e(item.client)}</b>${item.context ? `<span>${e(item.context)}</span>` : ''}</p><p class="rx-figure"><strong>${e(item.big)}</strong><span>${e(item.label)}</span></p>${item.details.length ? `<ul class="rx-details">${item.details.map(d => `<li>${e(d)}</li>`).join('')}</ul>` : ''}${cta(item)}</div>${art(item)}</article>`;
 
 export const receiptsWall = () => `<section class="rx-wall shell" id="work" aria-labelledby="rx-title"><h2 id="rx-title" data-reveal>The <em class="type-accent">receipts.</em></h2><div class="rx-grid">${receiptCases.map(card).join('')}</div></section>`;

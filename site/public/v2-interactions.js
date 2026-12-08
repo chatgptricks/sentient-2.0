@@ -189,3 +189,20 @@ for (const marquee of document.querySelectorAll('[data-marquee]')) {
 
 // Network tabs on Home: re-measure the strip that just became visible.
 for (const input of document.querySelectorAll('input[name="v2-net"]')) input.addEventListener('change', () => window.dispatchEvent(new Event('resize')));
+
+// Receipts: arrows and dots for each case's post carousel (swipe works natively).
+for (const track of document.querySelectorAll('[data-rx-track]')) {
+  const art = track.closest('.rx-art');
+  const prev = art.querySelector('[data-rx-prev]');
+  const next = art.querySelector('[data-rx-next]');
+  const dots = [...art.querySelectorAll('.rx-dots i')];
+  if (!prev || !next) continue;
+  const index = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(dots.length - 1, i)) * track.clientWidth });
+  const sync = () => { const i = index(); dots.forEach((d, n) => d.classList.toggle('is-on', n === i)); prev.disabled = i === 0; next.disabled = i === dots.length - 1; };
+  prev.addEventListener('click', () => go(index() - 1));
+  next.addEventListener('click', () => go(index() + 1));
+  track.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); go(index() + 1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(index() - 1); } });
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  sync();
+}
