@@ -552,9 +552,6 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
 .rx-fan-card:nth-child(2) { order: -1; }
 .rx-fan-card.is-top { order: 0; }
 .rx-fan-card:nth-child(3) { order: 1; }
-.rx-case--artisan:hover .rx-fan-card { transform: rotate(-3deg) translateY(6px) scale(.94); margin: 0 4px; }
-.rx-case--artisan:hover .rx-fan-card:last-child { transform: rotate(3deg) translateY(6px) scale(.94); }
-.rx-case--artisan:hover .rx-fan-card.is-top { transform: translateY(-6px); }
 .rx-fan-card .rx-post-top b { font-size: 11px; }
 @media (max-width: 650px) { .rx-fan { display: none; } .rx-art--lead { padding: 0; } .rx-art--lead > .rx-art--carousel { display: flex; } }
 /* Receipts, cleaner cards (Sergio, 2026-12-08): no outer box; a compact copy panel with the post
@@ -590,9 +587,6 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
 .rx-case--artisan .rx-fan-card { width: clamp(150px, 12.5vw, 190px); margin: 0 -14px; transform: rotate(-5deg) translateY(10px) scale(.94); }
 .rx-case--artisan .rx-fan-card:last-child { transform: rotate(5deg) translateY(10px) scale(.94); }
 .rx-case--artisan .rx-fan-card.is-top { width: clamp(180px, 15vw, 225px); transform: none; }
-.rx-case--artisan:hover .rx-fan-card { margin: 0 -4px; transform: rotate(-3deg) translateY(4px) scale(.96); }
-.rx-case--artisan:hover .rx-fan-card:last-child { transform: rotate(3deg) translateY(4px) scale(.96); }
-.rx-case--artisan:hover .rx-fan-card.is-top { transform: translateY(-4px); }
 .rx-case--artisan .rx-fan-card .rx-post-top { padding: 8px 10px; }
 .rx-case--artisan .rx-fan-card .rx-post-foot { padding: 8px 10px 10px; }
 @media (max-width: 1100px) { .rx-case--artisan .rx-copy { grid-template-columns: 1fr; grid-template-areas: "tag" "client" "fig" "details" "cta"; row-gap: 0; } .rx-case--artisan .rx-details { margin: 18px 0 22px; padding: 14px 0 0; border-left: 0; border-top: 1px solid #d5eea21f; } }
@@ -605,3 +599,8 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
   .rx-case--artisan .rx-art--lead { min-width: 0; }
 }
 @media (min-width: 651px) { .rx-case--artisan .rx-fan { padding: 0 22px 0 8px; } }
+/* Artisan hover: transform only, so nothing else on the page moves (Sergio, 2026-12-08). */
+.rx-case--artisan .rx-fan-card { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.rx-case--artisan:hover .rx-fan-card { transform: rotate(-4deg) translate(-6px, 8px) scale(.94); }
+.rx-case--artisan:hover .rx-fan-card:last-child { transform: rotate(4deg) translate(6px, 8px) scale(.94); }
+.rx-case--artisan:hover .rx-fan-card.is-top { transform: translateY(-4px); }
