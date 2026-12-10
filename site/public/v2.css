@@ -700,3 +700,6 @@ body[data-version=v2] .v2-owned { border-top: 0; }
 @media (max-width: 650px) { #launch-how .lx-flow-pool { justify-content: space-between; } #launch-how .lx-flow-pool li:nth-child(n+8) { display: none !important; } #launch-how .gx-stage h3 { font-size: 20px !important; } }
 /* Mobile: picked creators grow without their circles being clipped (Sergio, 2026-12-09). */
 @media (max-width: 650px) { #launch-how .lx-flow-pool { overflow: visible !important; padding: 6px 4px !important; } #launch-how .lx-flow-pool li { width: 32px !important; height: 32px !important; } }
+/* Launch case tabs: date pills keep their own height in every tab (Sergio, 2026-12-09). */
+.lx-tab-date { align-self: start; justify-self: start; }
+label:has(> .lx-tab-date) { align-content: start; }
