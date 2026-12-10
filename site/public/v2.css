@@ -615,3 +615,5 @@ body[data-version=v2] .v2-owned { border-top: 0; }
 @media (min-width: 651px) {
   .rx-case--artisan .rx-copy { margin-right: -120px; padding-right: 160px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 150px), transparent calc(100% - 40px)); mask-image: linear-gradient(to right, #000 calc(100% - 150px), transparent calc(100% - 40px)); }
 }
+/* "Two ways to go viral." on one line (Sergio, 2026-12-09). */
+@media (min-width: 851px) { .v2-services .services-heading { grid-template-columns: minmax(0, 1fr) auto; } .v2-services .services-heading h2 { white-space: nowrap; } }
