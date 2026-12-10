@@ -713,3 +713,5 @@ label:has(> .lx-tab-date) { align-content: start; }
 #launch-how .lx-flow-result-total { align-items: center !important; }
 #launch-how .lx-flow-result-total span { line-height: 1.3; }
 @media (max-width: 650px) { #launch-how .lx-flow-result-head { flex-wrap: nowrap; gap: 8px; } #launch-how .lx-flow-result-head > * { white-space: nowrap; font-size: 10px !important; } }
+/* Mobile: "Creators we / launch with." on two clean lines (Sergio, 2026-12-09). */
+@media (max-width: 650px) { #launch-creators-title em { display: block; } }
