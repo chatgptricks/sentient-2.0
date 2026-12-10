@@ -604,3 +604,9 @@ body[data-version=v2] .v2-owned { margin-top: 56px; }
 .rx-case--artisan:hover .rx-fan-card { transform: rotate(-4deg) translate(-6px, 8px) scale(.94); }
 .rx-case--artisan:hover .rx-fan-card:last-child { transform: rotate(4deg) translate(6px, 8px) scale(.94); }
 .rx-case--artisan:hover .rx-fan-card.is-top { transform: translateY(-4px); }
+/* Home: tighter gap between the hero and the brands bar; the bar's bottom line is the only
+   separator before the darker-green section below (Sergio, 2026-12-09). */
+body[data-version=v2] .sx-trusted, body[data-version=v2] .v2-owned { margin-top: 0; }
+body[data-version=v2] .v2-owned { border-top: 0; }
+@media (min-width: 651px) { body[data-version=v2][data-page=home] .hero { min-height: 650px; height: 650px; } }
+@media (min-width: 1500px) { body[data-version=v2][data-page=home] .hero { min-height: 690px; height: 690px; } }
