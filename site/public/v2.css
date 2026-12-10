@@ -637,3 +637,6 @@ body[data-version=v2] .v2-owned { border-top: 0; }
   .lx-case-panels .lx-case-copy .sx-figure strong { font-size: 64px; }
 }
 @media (max-width: 650px) { .lx-case-panels .lx-case-copy .sx-figure { flex-wrap: nowrap; gap: 12px; } .lx-case-panels .lx-case-copy .sx-figure strong { font-size: 56px; } .lx-case-panels .lx-case-copy .sx-figure span { font-size: 15px; max-width: 140px; } }
+/* Service heroes: the copy lets clicks through to the interactive field behind it, but its links and
+   buttons must stay clickable even when wrapped (Sergio, 2026-12-09: "los botones no funcionan"). */
+.service-landing-copy a, .service-landing-copy button { pointer-events: auto; position: relative; z-index: 3; }
