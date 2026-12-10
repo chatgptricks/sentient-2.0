@@ -675,3 +675,26 @@ body[data-version=v2] .v2-owned { border-top: 0; }
 }
 /* Mobile Viral hero: no tall empty band under the buttons (Sergio, 2026-12-09). */
 @media (max-width: 650px) { body .service-landing--launch .service-landing-inner { min-height: 0 !important; height: auto !important; padding: 64px 0 88px !important; } }
+/* Mobile Viral "Three steps": heading on two lines, steps stacked and simplified (Sergio, 2026-12-09). */
+@media (max-width: 650px) {
+  #launch-how-title em { display: block; }
+  #launch-how .lx-flow { display: flex !important; flex-direction: column; gap: 0 !important; padding: 8px 20px !important; }
+  #launch-how .lx-flow > .gx-stage { width: 100% !important; min-width: 0; padding: 22px 0 !important; border-top: 1px solid #0b0c0922; display: grid !important; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; row-gap: 14px; align-items: center; }
+  #launch-how .lx-flow > .gx-stage:first-child { border-top: 0; }
+  #launch-how .lx-flow > .gx-stage::before, #launch-how .lx-flow > .gx-stage::after { display: none !important; }
+  #launch-how .gx-stage .sx-step-dot { margin: 0 !important; position: static !important; }
+  #launch-how .gx-stage h3 { margin: 0 !important; font-size: 22px !important; line-height: 1.05 !important; }
+  #launch-how .gx-stage > :not(.sx-step-dot):not(h3) { grid-column: 1 / -1; margin: 0 !important; width: 100% !important; max-width: none !important; position: relative !important; inset: auto !important; transform: none !important; }
+  /* 1: one tidy row of creators */
+  #launch-how .lx-flow-pool { display: flex !important; flex-wrap: nowrap; gap: 8px !important; overflow: hidden; }
+  #launch-how .lx-flow-pool li { flex: none; width: 34px !important; height: 34px !important; }
+  #launch-how .lx-flow-pool li:nth-child(n+9) { display: none !important; }
+  /* 2: founder post plus one quote */
+  #launch-how .lx-flow-posts { display: grid !important; gap: 10px !important; height: auto !important; min-height: 0 !important; }
+  #launch-how .lx-flow-posts > * { position: relative !important; inset: auto !important; width: 100% !important; max-width: none !important; opacity: 1 !important; transform: none !important; margin: 0 !important; }
+  #launch-how .lx-flow-posts > .lx-flow-quote:last-child { display: none !important; }
+  #launch-how .lx-flow-founder > img { max-height: 150px; width: 100%; object-fit: cover; }
+  /* 3: result card full width */
+  #launch-how .lx-flow-result { height: auto !important; min-height: 0 !important; }
+}
+@media (max-width: 650px) { #launch-how .lx-flow-pool { justify-content: space-between; } #launch-how .lx-flow-pool li:nth-child(n+8) { display: none !important; } #launch-how .gx-stage h3 { font-size: 20px !important; } }
