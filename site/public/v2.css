@@ -703,3 +703,13 @@ body[data-version=v2] .v2-owned { border-top: 0; }
 /* Launch case tabs: date pills keep their own height in every tab (Sergio, 2026-12-09). */
 .lx-tab-date { align-self: start; justify-self: start; }
 label:has(> .lx-tab-date) { align-content: start; }
+/* Mobile Viral step 2: the quote post slides out from under the founder post (Sergio, 2026-12-09). */
+@media (max-width: 650px) {
+  #launch-how .lx-flow-posts { gap: 0 !important; isolation: isolate; }
+  #launch-how .lx-flow-posts > .lx-flow-founder { z-index: 2; }
+  #launch-how .lx-flow-posts > .lx-flow-quote { z-index: 1; width: 88% !important; justify-self: center; margin-top: -14px !important; padding-top: 26px !important; border-radius: 0 0 18px 18px !important; border-top: 0 !important; }
+}
+/* Viral step 3: figure and its label centred on each other (Sergio, 2026-12-09). */
+#launch-how .lx-flow-result-total { align-items: center !important; }
+#launch-how .lx-flow-result-total span { line-height: 1.3; }
+@media (max-width: 650px) { #launch-how .lx-flow-result-head { flex-wrap: nowrap; gap: 8px; } #launch-how .lx-flow-result-head > * { white-space: nowrap; font-size: 10px !important; } }
