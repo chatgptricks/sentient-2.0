@@ -724,3 +724,4 @@ label:has(> .lx-tab-date) { align-content: start; }
 /* Growth Artisan post: tidy "Open post ↗" pill, arrow in a proper circle (Sergio, 2026-12-09). */
 .gx-ig-foot > span:last-child { display: inline-flex !important; align-items: center; gap: 8px; line-height: 1 !important; padding: 5px 5px 5px 14px !important; }
 .gx-ig-foot > span:last-child > span { display: inline-grid !important; place-items: center; width: 22px; height: 22px; padding: 0 !important; margin: 0 !important; line-height: 1 !important; font-size: 11px; border-radius: 50% !important; flex: none; }
+.gx-wall-title em { font-style: normal; color: var(--acid); }

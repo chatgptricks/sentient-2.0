@@ -186,7 +186,7 @@ const resultColumn = item => `<article class="gx-result"><div class="gx-result-b
 
 // More campaign posts across our pages: the site's campaign pool (network-post-fallback.mjs).
 const wallCodes = ['Db6ahVGsMuC', 'DOuYM9JjZYB', 'DEFL6xaRn_E', 'DEuYlr2ATV8', 'DO0aKHUgCdV', 'DcUQdVJgIbd', 'DPklpEngMSC', 'DZV5fOZnQJU'];
-const growthWall = () => `<div class="gx-wall-head"><h3 class="gx-wall-title">More from our pages</h3></div><div class="sx-marquee gx-wall-marquee" data-marquee aria-label="More campaign posts from our pages"><ul class="sx-marquee-track">${wallCodes.map(code => {
+const growthWall = () => `<div class="gx-wall-head"><h3 class="gx-wall-title">More from <em class="type-accent">our pages.</em></h3></div><div class="sx-marquee gx-wall-marquee" data-marquee aria-label="More campaign posts from our pages"><ul class="sx-marquee-track">${wallCodes.map(code => {
   const post = fallbackCampaignPosts.find(item => item.shortcode === code);
   if (!post) throw new Error(`Growth wall post missing: ${code}`);
   return `<li>${igCard(code, post.image, ' gx-ig--rail')}</li>`;
