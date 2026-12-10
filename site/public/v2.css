@@ -757,3 +757,5 @@ label:has(> .lx-tab-date) { align-content: start; }
 }
 /* About hero: keep "an agency." together (Sergio, 2026-12-09). */
 .ab-nowrap { white-space: nowrap; }
+/* About orbit core on mobile: 30M+ clear of the edge, label on two even lines (Sergio, 2026-12-09). */
+@media (max-width: 650px) { .ab-orbit-core strong { font-size: 34px !important; } .ab-orbit-core small { font-size: 12px !important; line-height: 1.25; max-width: none !important; } }

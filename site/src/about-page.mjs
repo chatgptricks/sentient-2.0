@@ -12,7 +12,7 @@ const ownedPages = () => fallbackAccounts.filter(item => item.relationship === '
 const ring = (items, cls, lit) => `<div class="ab-orbit-ring ${cls}">${items.map((item, index) => `<span class="ab-orbit-arm" style="--a:${Math.round(index * 360 / items.length)}deg"><span class="ab-orbit-face${lit.includes(index) ? ' is-lit' : ''}"><span class="ab-orbit-spin"><img src="${item.avatar}" alt="" width="96" height="96" loading="lazy"></span></span></span>`).join('')}</div>`;
 const heroMosaic = () => {
   const pages = ownedPages();
-  return `<div class="ab-orbit" aria-hidden="true"><span class="ab-orbit-glow"></span>${ring(pages.slice(10), 'ab-orbit-ring--inner', [1])}${ring(pages.slice(0, 10), 'ab-orbit-ring--outer', [0, 4, 7])}<div class="ab-orbit-core"><strong>30M+</strong><small>followers on our own pages</small></div></div>`;
+  return `<div class="ab-orbit" aria-hidden="true"><span class="ab-orbit-glow"></span>${ring(pages.slice(10), 'ab-orbit-ring--inner', [1])}${ring(pages.slice(0, 10), 'ab-orbit-ring--outer', [0, 4, 7])}<div class="ab-orbit-core"><strong>30M+</strong><small>followers on our<br>own pages</small></div></div>`;
 };
 
 const founders = [
