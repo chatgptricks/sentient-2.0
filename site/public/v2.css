@@ -619,3 +619,21 @@ body[data-version=v2] .v2-owned { border-top: 0; }
 @media (min-width: 851px) { .v2-services .services-heading { grid-template-columns: minmax(0, 1fr) auto; } .v2-services .services-heading h2 { white-space: nowrap; } }
 /* Viral hero: "STRATEGIC TECH / VIRAL LAUNCHES." stays two lines on phones (Sergio, 2026-12-09). */
 @media (max-width: 650px) { body .service-landing--launch .route-title { font-size: min(10.6vw, 48px) !important; } body .service-landing--launch .route-title .title-line { white-space: nowrap; } }
+/* Viral page, recent launches: bigger copy to match the post images, and figure labels
+   vertically centred on their numbers (Sergio, 2026-12-09). */
+.lx-case-panels .lx-case-copy .eyebrow { font-size: 12px; }
+.lx-case-panels .lx-case-copy h3 { font-size: clamp(40px, 4vw, 60px); margin: 12px 0 18px; }
+.lx-case-panels .lx-case-about { font-size: clamp(17px, 1.35vw, 20px); max-width: 600px; }
+.lx-case-panels .lx-case-copy .sx-figure { display: flex; align-items: center; gap: 16px; }
+.lx-case-panels .lx-case-copy .sx-figure strong { font-size: clamp(72px, 6.6vw, 104px); line-height: .9; }
+.lx-case-panels .lx-case-copy .sx-figure span { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.3; max-width: 170px; }
+.lx-case-panels .lx-standout { align-items: center; gap: 14px; padding: 14px 20px; }
+.lx-case-panels .lx-standout strong { font-size: clamp(32px, 3vw, 46px); }
+.lx-case-panels .lx-standout span { font-size: clamp(16px, 1.3vw, 19px); }
+.lx-case-panels .lx-case-copy li { font-size: clamp(15px, 1.2vw, 18px); }
+@media (max-width: 650px) {
+  .lx-case-panels .lx-case-copy h3 { font-size: 34px; }
+  .lx-case-panels .lx-case-about, .lx-case-panels .lx-case-copy .sx-figure span { font-size: 16px; }
+  .lx-case-panels .lx-case-copy .sx-figure strong { font-size: 64px; }
+}
+@media (max-width: 650px) { .lx-case-panels .lx-case-copy .sx-figure { flex-wrap: nowrap; gap: 12px; } .lx-case-panels .lx-case-copy .sx-figure strong { font-size: 56px; } .lx-case-panels .lx-case-copy .sx-figure span { font-size: 15px; max-width: 140px; } }
