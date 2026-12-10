@@ -610,3 +610,8 @@ body[data-version=v2] .sx-trusted, body[data-version=v2] .v2-owned { margin-top:
 body[data-version=v2] .v2-owned { border-top: 0; }
 @media (min-width: 651px) { body[data-version=v2][data-page=home] .hero { min-height: 650px; height: 650px; } }
 @media (min-width: 1500px) { body[data-version=v2][data-page=home] .hero { min-height: 690px; height: 690px; } }
+/* Artisan: the copy panel slides further under the posts and fades out at its right edge,
+   so no corner shows above the tilted left post (Sergio, 2026-12-09). */
+@media (min-width: 651px) {
+  .rx-case--artisan .rx-copy { margin-right: -120px; padding-right: 160px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 150px), transparent calc(100% - 40px)); mask-image: linear-gradient(to right, #000 calc(100% - 150px), transparent calc(100% - 40px)); }
+}
