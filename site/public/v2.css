@@ -617,3 +617,5 @@ body[data-version=v2] .v2-owned { border-top: 0; }
 }
 /* "Two ways to go viral." on one line (Sergio, 2026-12-09). */
 @media (min-width: 851px) { .v2-services .services-heading { grid-template-columns: minmax(0, 1fr) auto; } .v2-services .services-heading h2 { white-space: nowrap; } }
+/* Viral hero: "STRATEGIC TECH / VIRAL LAUNCHES." stays two lines on phones (Sergio, 2026-12-09). */
+@media (max-width: 650px) { body .service-landing--launch .route-title { font-size: min(10.6vw, 48px) !important; } body .service-landing--launch .route-title .title-line { white-space: nowrap; } }
