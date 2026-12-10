@@ -759,3 +759,11 @@ label:has(> .lx-tab-date) { align-content: start; }
 .ab-nowrap { white-space: nowrap; }
 /* About orbit core on mobile: 30M+ clear of the edge, label on two even lines (Sergio, 2026-12-09). */
 @media (max-width: 650px) { .ab-orbit-core strong { font-size: 34px !important; } .ab-orbit-core small { font-size: 12px !important; line-height: 1.25; max-width: none !important; } }
+/* Mobile founders: the whole portrait fits inside its frame (Sergio, 2026-12-09). */
+@media (max-width: 650px) { .ab-founder-portrait img { width: auto !important; height: 92% !important; max-width: 100%; object-fit: contain; object-position: bottom center; } }
+/* Founders: role goes under the name as a readable subtitle (Sergio, 2026-12-09). */
+.ab-founder-copy { display: flex !important; flex-direction: column; align-items: flex-start; }
+.ab-founder-copy > h3 { order: 1; margin-bottom: 6px !important; }
+.ab-founder-copy > .eyebrow { order: 2; font-size: 15px !important; letter-spacing: .02em !important; text-transform: none !important; margin: 0 0 16px !important; }
+.ab-founder-copy > p { order: 3; }
+.ab-founder-copy > .ab-founder-link { order: 4; }
