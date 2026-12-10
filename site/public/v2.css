@@ -717,3 +717,5 @@ label:has(> .lx-tab-date) { align-content: start; }
 @media (max-width: 650px) { #launch-creators-title em { display: block; } }
 /* Mobile: pricing "Book a call" button spans the full width, same inset on both sides (Sergio, 2026-12-09). */
 @media (max-width: 650px) { .lx-tiers-cta { display: flex !important; flex-direction: column; align-items: stretch !important; } .lx-tiers-cta .button { width: 100% !important; justify-content: center; text-align: center; margin-inline: 0 !important; } }
+/* Mobile Growth hero: same compact height as Viral (Sergio, 2026-12-09). */
+@media (max-width: 650px) { body .service-landing--growth .service-landing-inner { min-height: 0 !important; height: auto !important; padding: 64px 0 88px !important; } }
