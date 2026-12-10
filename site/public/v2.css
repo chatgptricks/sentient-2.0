@@ -767,3 +767,5 @@ label:has(> .lx-tab-date) { align-content: start; }
 .ab-founder-copy > .eyebrow { order: 2; font-size: 15px !important; letter-spacing: .02em !important; text-transform: none !important; margin: 0 0 16px !important; }
 .ab-founder-copy > p { order: 3; }
 .ab-founder-copy > .ab-founder-link { order: 4; }
+/* Mobile: "Four things / we don't skip." (Sergio, 2026-12-09). */
+@media (max-width: 650px) { #about-principles-title em { display: block; } }
