@@ -640,3 +640,36 @@ body[data-version=v2] .v2-owned { border-top: 0; }
 /* Service heroes: the copy lets clicks through to the interactive field behind it, but its links and
    buttons must stay clickable even when wrapped (Sergio, 2026-12-09: "los botones no funcionan"). */
 .service-landing-copy a, .service-landing-copy button { pointer-events: auto; position: relative; z-index: 3; }
+/* Mobile: "TRUSTED BY 750+ BRANDS" on one line (Sergio, 2026-12-09). */
+@media (max-width: 760px) { .sx-trusted-title br { display: none; } .sx-trusted-title em::before { content: ' '; } .sx-trusted-title { font-size: clamp(18px, 5.4vw, 24px); } }
+/* Mobile follower cards: smaller cards, bigger account name (Sergio, 2026-12-09). */
+@media (max-width: 650px) {
+  .v2-owned-marquee .v2-owned-accounts > li > a { width: 236px !important; min-width: 0; padding: 14px 15px !important; gap: 12px 10px !important; grid-template-columns: 36px minmax(0, 1fr) !important; }
+  .v2-owned-marquee .v2-owned-accounts img, .v2-owned-marquee .v2-account-initials { width: 36px !important; height: 36px !important; }
+  .v2-owned-marquee .v2-owned-accounts strong { font-size: 15px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 14px; }
+  .v2-owned-marquee .v2-account-count b { font-size: 34px !important; }
+  .v2-owned-marquee .v2-account-count small { font-size: 9px; padding: 4px 8px; }
+  .v2-owned-marquee .v2-owned-accounts > li > a::after { top: 12px; right: 12px; font-size: 12px; }
+}
+@media (max-width: 650px) {
+  .v2-owned-marquee .v2-owned-accounts > li > a { width: auto !important; min-width: 224px; }
+  .v2-owned-marquee .v2-owned-accounts strong { font-size: 14px !important; overflow: visible; text-overflow: clip; }
+}
+/* Mobile: the two service cards share the same height (Sergio, 2026-12-09). */
+@media (max-width: 650px) { .v2-services .offer-grid { align-items: stretch !important; } .v2-services .offer-grid > .offer { height: auto !important; align-self: stretch !important; } }
+/* Mobile testimonials: cards fit the screen so the whole quote can be read (Sergio, 2026-12-09). */
+@media (max-width: 650px) { .lx-quote--real { width: min(82vw, 330px); padding: 22px; } .lx-quote--real blockquote { font-size: 15px; } .lx-quote--real .lx-quote-logo { max-width: 72px; } }
+@media (max-width: 650px) { .sx-testimonials #testimonials-title { font-size: min(7.6vw, 32px); white-space: nowrap; } }
+/* Mobile receipts: the arrows tab is narrower than the post and slides out from behind it (Sergio, 2026-12-09). */
+@media (max-width: 650px) { .rx-case:not(.rx-case--artisan) .rx-nav, .rx-case--artisan .rx-art--carousel .rx-nav { width: 210px; padding: 28px 16px 14px; } }
+/* Mobile: contact trust logos on one line (Sergio, 2026-12-09). */
+@media (max-width: 650px) { .call-trust { flex-wrap: wrap; column-gap: 0; justify-content: space-between; } .call-trust img { height: auto; max-height: 15px; max-width: calc((100% - 36px) / 4); object-fit: contain; flex: 0 1 auto; } }
+/* Mobile footer bottom: tidy stacked layout (Sergio, 2026-12-09). */
+@media (max-width: 650px) {
+  .footer-bottom { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "legal legal" "socials socials" "copy top"; gap: 18px 12px !important; align-items: center; padding-bottom: 96px; }
+  .footer-bottom > span { grid-area: copy; margin: 0 !important; }
+  .footer-bottom > a[href="#main"] { grid-area: top; margin: 0 !important; justify-self: end; }
+  .footer-legal { grid-area: legal; display: flex !important; flex-wrap: wrap; gap: 10px 20px !important; margin: 0 !important; padding: 0 !important; justify-content: flex-start; }
+  .footer-legal a { padding: 0 !important; margin: 0 !important; }
+  .footer-socials { grid-area: socials; display: flex !important; gap: 10px !important; margin: 0 !important; padding: 0 !important; justify-content: flex-start; }
+}
