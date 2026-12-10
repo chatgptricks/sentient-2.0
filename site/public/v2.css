@@ -673,3 +673,5 @@ body[data-version=v2] .v2-owned { border-top: 0; }
   .footer-legal a { padding: 0 !important; margin: 0 !important; }
   .footer-socials { grid-area: socials; display: flex !important; gap: 10px !important; margin: 0 !important; padding: 0 !important; justify-content: flex-start; }
 }
+/* Mobile Viral hero: no tall empty band under the buttons (Sergio, 2026-12-09). */
+@media (max-width: 650px) { body .service-landing--launch .service-landing-inner { min-height: 0 !important; height: auto !important; padding: 64px 0 88px !important; } }
