@@ -1,6 +1,6 @@
 // "The receipts" on Home: every case study, with the same post screenshots as the decks.
 // SOURCES: numbers from Louis's "Website Feedback: Homepage Round 2" (2026-12-02).
-// Artisan screenshots: decks/standard-campaigns (posts.py ARTISAN). Higgsfield, OpenAI and
+// Artisan: three @chatgptricks posts (Sergio, 2026-12-11); likes from SentientDash 2026-12-11. Higgsfield, OpenAI and
 // Abacus: the Growth page results (decks/standard-campaigns RESULTS). Lotus, Decart and
 // Magic Patterns: decks/launch-amplification case slides.
 import { escapeHtml as e } from './social-meta.mjs';
@@ -14,7 +14,7 @@ const shot = (img, url, platform, name, avatar, alt) => ({ img: `/assets/v2/laun
 export const receiptCases = [
   { id: 'artisan', service: 'growth', client: 'Artisan', context: '“Stop Hiring Humans” campaign', big: '1B+', label: 'impressions',
     details: ['$2M+ new ARR', 'Brand recognition in San Francisco up from 5% to 70%'],
-    shots: [ig('DD6x4v4xHyn', 'chatgptricks', 'Post about Artisan’s “Stop Hiring Humans” campaign on @chatgptricks', 10921), ig('DDjBmpLJBlq', 'airesearches', 'Artisan campaign post'), ig('DIWJYSwSl2J', 'artificialintelligenceee', 'Artisan campaign post')] },
+    shots: [ig('DD6x4v4xHyn', 'chatgptricks', 'Post about Artisan’s “Stop Hiring Humans” campaign on @chatgptricks', 10921), ig('DZIiYdvHWXh', 'chatgptricks', 'Post about Artisan’s Ava 2.0 on @chatgptricks', 1227), ig('DW4v0-egL6A', 'chatgptricks', 'Post about Artisan’s AI sales agent on @chatgptricks', 1498)] },
   { id: 'higgsfield', service: 'growth', client: 'Higgsfield', big: '150M+', label: 'views', details: [],
     shots: [ig('DWl7nJhjZgh', 'ingenia.ai', 'Higgsfield campaign post', 832416), ig('DeZ7YfHJsoC', 'ingenia.ai', 'Higgsfield campaign post', 557430), ig('DdZz14knWs5', 'chatgptricks', 'Higgsfield campaign post', 18792)] },
   { id: 'abacus', service: 'growth', client: 'Abacus', big: '50M+', label: 'views', details: [],
