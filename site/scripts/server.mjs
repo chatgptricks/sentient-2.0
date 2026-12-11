@@ -10,7 +10,7 @@ const dataRoot = process.env.SENTIENT_LOCAL_DATA_DIR || resolve(root, '.local');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 const json = (res, status, body) => { res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 const budgets = ['Under $20,000', '$20,000–$50,000', '$50,000–$100,000', '$100,000–$250,000', '$250,000+', 'Let’s discuss'];
-const stages = ['Pre-launch', 'Early stage', 'Growth stage', 'Established'];
+const stages = ['Bootstrapped', 'Pre-Seed', 'Seed', 'Series A', 'Series B', 'Series C+ / Pre-IPO', 'Public', 'Pre-launch', 'Early stage', 'Growth stage', 'Established'];
 http.createServer(async (req, res) => {
   try {
     if (![`127.0.0.1:${port}`, `localhost:${port}`].includes(req.headers.host)) return json(res, 403, { error: 'Local access only.' });

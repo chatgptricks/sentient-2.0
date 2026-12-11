@@ -1,5 +1,6 @@
 const budgets = new Set(['Under $20,000','$20,000–$50,000','$50,000–$100,000','$100,000–$250,000','$250,000+','Let’s discuss']);
-const stages = new Set(['Pre-launch','Early stage','Growth stage','Established']);
+// Company stages (2026-12-11). The old four stay accepted so forms on pages loaded before the change still send.
+const stages = new Set(['Bootstrapped','Pre-Seed','Seed','Series A','Series B','Series C+ / Pre-IPO','Public','Pre-launch','Early stage','Growth stage','Established']);
 const frequencies = new Set(['Weekly','Monthly','Quarterly','Still planning']);
 const fields = ['name','company','email','description','budget','stage','service','launchDate','frequency'];
 const serviceNames = {campaign:'Campaign',launch:'Viral launch',growth:'Growth'};

@@ -127,7 +127,7 @@ try {
   assert.equal((await fetch(origin+'/missing')).status,404);
   assert.equal((await fetch(origin+'/.local/inquiries.jsonl')).status,404);
   assert.equal((await fetch(origin+'/api/inquiries')).status,405);
-  const lead={name:'Local QA – José', company:'Example test', email:'test@example.com', description:'Synthetic local test: café, 🚀.', budget:'$20,000–$50,000',stage:'Early stage',service:'campaign'};
+  const lead={name:'Local QA – José', company:'Example test', email:'test@example.com', description:'Synthetic local test: café, 🚀.', budget:'$20,000–$50,000',stage:'Seed',service:'campaign'};
   const send=(body, extra={})=>fetch(origin+'/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,...extra},body:JSON.stringify(body)});
   assert.equal((await send({})).status,400);
   assert.equal((await send({...lead,email:'broken'})).status,400);

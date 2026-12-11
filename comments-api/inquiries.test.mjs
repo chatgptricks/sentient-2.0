@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import worker from './worker.mjs';
 import {validateInquiry} from './inquiries.mjs';
 
-const draft = () => ({id:crypto.randomUUID(),name:'Test Reviewer',company:'Example Company',email:'reviewer@example.com',description:'A private brief.\nKeep this text literal <b>please</b>.',budget:'$20,000–$50,000',stage:'Early stage',service:'campaign'});
+const draft = () => ({id:crypto.randomUUID(),name:'Test Reviewer',company:'Example Company',email:'reviewer@example.com',description:'A private brief.\nKeep this text literal <b>please</b>.',budget:'$20,000–$50,000',stage:'Seed',service:'campaign'});
 const request = (body,options={}) => new Request(`https://api.example/inquiries${options.query || ''}`,{
   method:options.method || 'POST',
   headers:{...(options.origin === null ? {} : {Origin:options.origin || 'https://chatgptricks.github.io'}),...(options.type === null ? {} : {'Content-Type':options.type || 'application/json'}),...options.headers},
