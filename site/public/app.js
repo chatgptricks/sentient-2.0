@@ -40,6 +40,35 @@ document.addEventListener('keydown', e => {
     menu.focus();
   }
 });
+function showBookingStep(form, fields) {
+  const base = form.dataset.calendar;
+  if (!base) return;
+  const url = new URL(base);
+  if (fields.name) url.searchParams.set('name', fields.name);
+  if (fields.email) url.searchParams.set('email', fields.email);
+  const first = String(fields.name || '').trim().split(/\s+/)[0];
+  const step = document.createElement('div');
+  step.className = 'booking-step';
+  step.setAttribute('role', 'status');
+  step.tabIndex = -1;
+  const title = document.createElement('p');
+  title.className = 'booking-step-title';
+  title.textContent = first ? `Thanks, ${first}. Last step: pick a time.` : 'Thanks. Last step: pick a time.';
+  const note = document.createElement('p');
+  note.className = 'booking-step-note';
+  note.textContent = 'We have your details, so we’ll come to the call prepared.';
+  const link = document.createElement('a');
+  link.className = 'button booking-step-button';
+  link.href = url.toString();
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.innerHTML = '<span>Pick a time for your call ↗</span>';
+  step.append(title, note, link);
+  form.classList.add('is-booking');
+  form.querySelector('.booking-step')?.remove();
+  form.append(step);
+  step.focus();
+}
 for (const form of document.querySelectorAll('.inquiry-form')) {
   const remote = document.body.dataset.hosting === 'static';
   let attempt;
@@ -62,14 +91,10 @@ for (const form of document.querySelectorAll('.inquiry-form')) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'We could not save your request.');
       if (remote && result.saved !== true) throw new Error('We could not confirm receipt. Please try again.');
-      status.textContent = result.message;
-      if (!remote || result.notificationStatus === 'accepted') {
-        form.reset();
-        attempt = null;
-      } else {
-        status.classList.add('error');
-      }
-      status.focus();
+      // The request is saved: the call can now be booked, with name and email carried into the calendar.
+      showBookingStep(form, fields);
+      form.reset();
+      attempt = null;
     } catch (error) {
       status.classList.add('error');
       status.textContent = error.message === 'Failed to fetch' || error.name === 'TimeoutError' ? 'Connection lost. We could not confirm receipt. Your details are still here; please try again.' : error.message;

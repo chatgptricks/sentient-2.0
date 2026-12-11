@@ -769,3 +769,13 @@ label:has(> .lx-tab-date) { align-content: start; }
 .ab-founder-copy > .ab-founder-link { order: 4; }
 /* Mobile: "Four things / we don't skip." (Sergio, 2026-12-09). */
 @media (max-width: 650px) { #about-principles-title em { display: block; } }
+/* Contact form gate: after the form is sent, the calendar step replaces the fields (Sergio, 2026-12-11). */
+.inquiry-form.is-booking > :not(.booking-step) { display: none !important; }
+.booking-step { display: grid; gap: 14px; justify-items: start; padding: 8px 0; outline: none; }
+.booking-step-title { margin: 0; font: 900 clamp(26px, 2.4vw, 36px)/1.05 var(--display); text-transform: uppercase; color: #f2f5ea; }
+.booking-step-note { margin: 0; font-size: 16px; line-height: 1.5; color: #c6cfbd; }
+.booking-step-button { margin-top: 6px; }
+@media (max-width: 650px) { .booking-step-button { width: 100%; justify-content: center; } }
+/* The call card button now opens the form, not an outside page. */
+.call-card-button span::after { content: ' →'; }
+@media (max-width: 760px) { .call-card-button span::after { content: ' ↓'; } }

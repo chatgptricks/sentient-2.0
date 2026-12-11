@@ -89,9 +89,12 @@ for (const source of ['x.com/kjdhaliwal/status/2018731342113247533', 'x.com/Deca
 assert.doesNotMatch(routeHtml.get('/viral-launch-campaigns').split('<main')[1].split('<section class="contact-wrap')[0], /\$\d+(,\d{3}|K\b)/, '/viral-launch-campaigns: no package prices on the page');
 for (const [route, html] of routeHtml) {
   if (route === '/universe') continue;
-  const calendars = [...html.matchAll(/href="(https:\/\/calendly\.com\/[^"]+)"/g)].map(([, url]) => url);
-  assert.ok(calendars.length, `${route}: has a booking link`);
-  assert.deepEqual([...new Set(calendars)], ['https://calendly.com/victor-sentientagency/30min'], `${route}: all booking links use Victor's calendar`);
+  // Booking goes through the form first (2026-12-11): no direct calendar links, the form holds Victor's calendar for the step after it is sent.
+  assert.doesNotMatch(html, /href="https:\/\/calendly\.com\//, `${route}: no direct calendar links before the form`);
+  const calendars = [...html.matchAll(/data-calendar="(https:\/\/calendly\.com\/[^"]+)"/g)].map(([, url]) => url);
+  assert.ok(calendars.length, `${route}: the form leads to the calendar`);
+  assert.deepEqual([...new Set(calendars)], ['https://calendly.com/victor-sentientagency/30min'], `${route}: all booking steps use Victor's calendar`);
+  for (const [, href] of html.matchAll(/<a class="button[^"]*" href="([^"]+)"[^>]*><span>Book a call<\/span>/g)) assert.equal(href, '#contact-form', `${route}: Book a call opens the form`);
 }
 for (const route of ['/', '/growth-campaigns']) assert.doesNotMatch(routeHtml.get(route), /25M\+<\/(span|strong)>/, `${route}: one follower figure (30M+) across the site`);
 assert.equal(universeAccounts.length,31);
