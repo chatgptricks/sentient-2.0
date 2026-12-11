@@ -770,7 +770,7 @@ label:has(> .lx-tab-date) { align-content: start; }
 /* Mobile: "Four things / we don't skip." (Sergio, 2026-12-09). */
 @media (max-width: 650px) { #about-principles-title em { display: block; } }
 /* Contact form gate: after the form is sent, the calendar step replaces the fields (Sergio, 2026-12-11). */
-.inquiry-form.is-booking > :not(.booking-step) { display: none !important; }
+.inquiry-form.is-booking > :not(.booking-step):not(.form-intro):not(.form-fields) { display: none !important; }
 .booking-step { display: grid; gap: 14px; justify-items: start; padding: 8px 0; outline: none; }
 .booking-step-title { margin: 0; font: 900 clamp(26px, 2.4vw, 36px)/1.05 var(--display); text-transform: uppercase; color: #f2f5ea; }
 .booking-step-note { margin: 0; font-size: 16px; line-height: 1.5; color: #c6cfbd; }
@@ -779,3 +779,42 @@ label:has(> .lx-tab-date) { align-content: start; }
 /* The call card button now opens the form, not an outside page. */
 .call-card-button span::after { content: ' →'; }
 @media (max-width: 760px) { .call-card-button span::after { content: ' ↓'; } }
+/* Contact gate (Sergio, 2026-12-11): heading on top, one wide form box with the call info inside it. */
+.inquiry-form.is-booking > input[type=hidden] { display: none !important; }
+.inquiry-form.is-booking .form-fields > :not(.booking-step) { display: none !important; }
+.contact-section--gate { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 34px !important; }
+.contact-section--gate .contact-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: end; }
+.contact-section--gate .contact-copy > .eyebrow, .contact-section--gate .contact-copy > h2 { grid-column: 1 / -1; }
+.contact-section--gate .contact-copy > p { margin: 0; max-width: 620px; }
+.contact-section--gate .contact-copy > .call-trust { margin: 0; padding: 0; border: 0; justify-self: end; max-width: none; flex-wrap: nowrap; }
+.contact-section--gate .contact-copy > .call-trust span { width: auto; margin-right: 6px; }
+.contact-section--gate .inquiry-form { width: 100% !important; max-width: none !important; display: grid !important; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.6fr); gap: 0 !important; padding: 0 !important; overflow: hidden; }
+.contact-section--gate .form-intro { padding: clamp(26px, 3vw, 44px); background: #0b0e09; border-right: 1px solid #ffffff14; display: flex; flex-direction: column; gap: 18px; }
+.contact-section--gate .form-intro .call-card-head { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #ffffff14; }
+.contact-section--gate .form-intro .call-card-faces { display: flex; flex: none; }
+.contact-section--gate .form-intro .call-card-faces img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #0b0e09; }
+.contact-section--gate .form-intro .call-card-faces img + img { margin-left: -12px; }
+.contact-section--gate .form-intro .call-card-head p { margin: 0; display: grid; gap: 3px; }
+.contact-section--gate .form-intro .call-card-head b { font-size: 17px; color: #f2f5ea; }
+.contact-section--gate .form-intro .call-card-head span { font-size: 14px; color: #a7b09c; }
+.contact-section--gate .form-intro-label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acid); }
+.contact-section--gate .form-intro ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.contact-section--gate .form-intro ul li { position: relative; padding-left: 30px; font-size: 15px; line-height: 1.4; color: #e4ebda; }
+.contact-section--gate .form-intro ul li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--acid); color: #0b0c09; font-size: 12px; font-weight: 800; }
+.contact-section--gate .form-steps { margin: auto 0 0; padding: 18px 0 0; list-style: none; display: grid; gap: 10px; border-top: 1px solid #ffffff14; }
+.contact-section--gate .form-steps li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #c6cfbd; }
+.contact-section--gate .form-steps b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #d0ff0066; color: var(--acid); font-size: 12px; flex: none; }
+.contact-section--gate .form-fields { padding: clamp(26px, 3vw, 44px); display: grid; gap: 18px; align-content: start; }
+.contact-section--gate .form-fields .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.contact-section--gate .form-fields .form-submit { width: 100%; justify-content: center; }
+@media (max-width: 900px) {
+  .contact-section--gate .contact-copy { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .contact-section--gate .contact-copy > .call-trust { justify-self: start; flex-wrap: wrap; }
+  .contact-section--gate .inquiry-form { grid-template-columns: minmax(0, 1fr); }
+  .contact-section--gate .form-intro { border-right: 0; border-bottom: 1px solid #ffffff14; }
+}
+@media (max-width: 650px) {
+  .contact-section--gate .form-intro, .contact-section--gate .form-fields { padding: 22px; }
+  .contact-section--gate .form-fields .form-row { grid-template-columns: minmax(0, 1fr); }
+  .contact-section--gate .contact-copy > .call-trust span { width: 100%; }
+}

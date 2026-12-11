@@ -64,9 +64,10 @@ function showBookingStep(form, fields) {
   link.rel = 'noopener noreferrer';
   link.innerHTML = '<span>Pick a time for your call ↗</span>';
   step.append(title, note, link);
+  const host = form.querySelector('.form-fields') || form;
   form.classList.add('is-booking');
   form.querySelector('.booking-step')?.remove();
-  form.append(step);
+  host.append(step);
   step.focus();
 }
 for (const form of document.querySelectorAll('.inquiry-form')) {
