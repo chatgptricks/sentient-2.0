@@ -78,6 +78,15 @@ const xPosts = [
     text: 'The 100x org went viral. Half the internet hated it. The other half was curious.', counts: ['160', '332', '955', '3.9M'] },
   { name: 'Air', handle: 'airHQ', avatar: `${W}air-avatar.jpg`, date: 'Mar 24, 2026', url: 'https://x.com/airHQ/status/2036442988226945492', media: `${W}air-media.jpg`,
     text: 'Introducing Air Canvas. Because to Air is human.', counts: ['11', '60', '204', '619.9K'] },
+  // Founder posts from our launch reports (Joy, Beltic, Artisan, Saywise); public counts read 2026-12-16.
+  { name: 'Emily Greenberg', handle: 'emilyfromjoy', avatar: `${W}joy-avatar.jpg`, date: 'Dec 3, 2026', url: 'https://x.com/emilyfromjoy/status/2128519573397794966', media: `${W}joy-media.jpg`,
+    text: 'Parenting finally has its own AI. Meet Joy: a family assistant that knows your kid, built with real child development experts.', counts: ['66', '129', '224', '284.5K'] },
+  { name: 'Isha Bhatnagar', handle: 'Isha', avatar: `${W}beltic-avatar.jpg`, date: 'Sep 30, 2026', url: 'https://x.com/Isha/status/2105314174226313412', media: `${W}beltic-media.jpg`,
+    text: 'We’re out of stealth with $8.8M raised to make agent traffic verifiable.', counts: ['89', '199', '322', '229.8K'] },
+  { name: 'Jaspar Carmichael-Jack', handle: 'jasparcjack', avatar: `${W}artisan-avatar.jpg`, date: 'Dec 1, 2026', url: 'https://x.com/jasparcjack/status/2127801987513323716', media: `${W}artisan-media.jpg`,
+    text: 'Introducing Artie: AI employees for enterprise teams.', counts: ['70', '109', '282', '196.2K'] },
+  { name: 'CK Chang Kim', handle: 'ckchangkim', avatar: `${W}saywise-avatar.jpg`, date: 'Oct 5, 2026', url: 'https://x.com/ckchangkim/status/2107153850201227686', media: `${W}saywise-media.jpg`,
+    text: 'Today we’re launching Sage - your 24/7 AI recruiter.', counts: ['97', '158', '578', '182.5K'] },
   { name: 'Out of Context Human Race', handle: 'NoContextHumans', avatar: '/assets/v2/launch/avatars/NoContextHumans.jpg', date: 'Oct 13, 2026', url: 'https://x.com/NoContextHumans/status/2110038968393924609', media: `${W}nocontext-media.jpg`,
     text: 'designers after moving a button 2px with their voice @magicpatterns', quote: 'alexdanilowicz', counts: ['1', '1', '18', '45.2K'] },
   { name: 'Adam | AI Tools & News', handle: 'heyadam_ai', avatar: '/assets/v2/launch/avatars/heyadam_ai.jpg', date: 'Oct 13, 2026', url: 'https://x.com/heyadam_ai/status/2110210572029677828', media: `${W}heyadam-media.jpg`,
@@ -90,7 +99,20 @@ const liPosts = [
     text: 'Today, at Decart, we’re introducing Lucy 2.5. Lucy represents a paradigm shift in world models.', reactions: '3,279', comments: '147', views: '1.8M' },
   { name: 'Alexander Danilowicz', role: 'Magic Patterns', avatar: `${W}li-alex-avatar.jpg`, date: 'Oct 2026', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7515795582733672448/', media: `${W}li-alex-media.jpg`,
     text: 'Today we’re launching MagicOS. And we’ve come to the conclusion that designers are NOT getting replaced.', reactions: '1,301', comments: '207' },
+  // From our launch reports; public reactions and comments read 2026-12-16.
+  { name: 'Isha Bhatnagar', role: 'Beltic', avatar: `${W}li-beltic-avatar.jpg`, date: 'Sep 2026', url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7511077772144906240/', media: `${W}li-beltic-media.jpg`,
+    text: 'Today we’re coming out of stealth and announcing our $8.8M raise, led by Norwest.', reactions: '1,009', comments: '437' },
+  { name: 'Shane Hegde', role: 'Air', avatar: `${W}li-air-avatar.jpg`, date: 'Oct 2026', url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7513223029884116992/', media: `${W}li-air-media.jpg`,
+    text: 'Today, Air becomes an agent that can run all of your creative tasks for you.', reactions: '400', comments: '63' },
+  { name: 'Jaspar Carmichael-Jack', role: 'Artisan', avatar: `${W}li-artisan-avatar.jpg`, date: 'Dec 2026', url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7533572488056786945/', media: `${W}li-artisan-media.jpg`,
+    text: 'Introducing Artie: AI employees for enterprise teams. Today we’re taking Artisan beyond sales with our biggest launch ever.', reactions: '362', comments: '86' },
+  { name: 'Chang Kim', role: 'Saywise', avatar: `${W}li-saywise-avatar.jpg`, date: 'Oct 2026', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7512919716240310273/', media: `${W}saywise-media.jpg`,
+    text: 'Today at Saywise, we’re launching Sage - your 24/7 AI recruiter.', reactions: '272', comments: '47' },
 ];
+// Biggest first: X by views, LinkedIn by views where we have them, then by reactions.
+const count = value => parseFloat((value || '0').replace(/,/g, '')) * ({ K: 1e3, M: 1e6 }[(value || '').slice(-1)] || 1);
+xPosts.sort((a, b) => count(b.counts[3]) - count(a.counts[3]));
+liPosts.sort((a, b) => count(b.views) - count(a.views) || count(b.reactions) - count(a.reactions));
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{ reply: 'M4 5h16v11H8l-4 4z', repost: 'M7 7h10l-3-3M17 17H7l3 3M7 7v6M17 17v-6', like: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', views: 'M5 20V10M10 20V4M15 20v-8M20 20v-5' }[name]}"/></svg>`;
 const xCard = post => `<a class="lx-tweet" href="${e(post.url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(post.name)} on X: ${e(post.counts[3])} views"><span class="lx-tweet-head"><img src="${e(post.avatar)}" alt="" width="40" height="40" loading="lazy"><span><b>${e(post.name)} <i class="lx-verified" aria-hidden="true"></i></b><small>@${e(post.handle)} · ${e(post.date)}</small></span><span class="lx-tweet-logo" aria-hidden="true">𝕏</span></span><span class="lx-tweet-text">${e(post.text)}</span>${post.quote ? `<span class="lx-tweet-quote">Quoting @${e(post.quote)}</span>` : ''}<span class="lx-tweet-media"><img src="${e(post.media)}" alt="" width="560" height="315" loading="lazy"></span><span class="lx-tweet-counts">${['reply', 'repost', 'like', 'views'].map((name, index) => `<span${name === 'views' ? ' class="is-views"' : ''}>${icon(name)}${e(post.counts[index])}</span>`).join('')}</span></a>`;
 const liCard = post => `<a class="lx-tweet lx-tweet--li" href="${e(post.url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(post.name)} on LinkedIn${post.views ? `: ${e(post.views)} views` : ''}"><span class="lx-tweet-head"><img src="${e(post.avatar)}" alt="" width="40" height="40" loading="lazy"><span><b>${e(post.name)}</b><small>${e(post.role)} · ${e(post.date)}</small></span><span class="lx-tweet-logo lx-tweet-logo--li" aria-hidden="true">in</span></span><span class="lx-tweet-text">${e(post.text)}</span><span class="lx-tweet-media"><img src="${e(post.media)}" alt="" width="616" height="282" loading="lazy"></span><span class="lx-tweet-counts"><span>${icon('like')}${e(post.reactions)}</span><span>${icon('reply')}${e(post.comments)}</span>${post.views ? `<span class="is-views">${icon('views')}${e(post.views)} views</span>` : ''}</span></a>`;
