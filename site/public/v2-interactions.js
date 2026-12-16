@@ -206,3 +206,17 @@ for (const track of document.querySelectorAll('[data-rx-track]')) {
   track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
   sync();
 }
+
+// Receipts on phones: the first nine cases, then "See more" opens the rest. CSS ignores the fold on wider screens.
+const rxMore = document.querySelector('[data-rx-more]');
+if (rxMore) {
+  const grid = document.getElementById('rx-grid');
+  grid.classList.add('is-folded');
+  rxMore.hidden = false;
+  rxMore.addEventListener('click', () => {
+    grid.classList.remove('is-folded');
+    rxMore.setAttribute('aria-expanded', 'true');
+    rxMore.hidden = true;
+    grid.children[9]?.querySelector('a')?.focus({ preventScroll: true });
+  });
+}
