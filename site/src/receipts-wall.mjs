@@ -74,7 +74,7 @@ const fan = item => `<div class="rx-fan" aria-hidden="false">${item.shots.map((s
 const card = item => `<article class="rx-case rx-case--${item.id} rx-case--svc-${item.service}"><div class="rx-copy">${tag(item)}<p class="rx-client"><b>${e(item.client)}</b>${item.context ? `<span>${e(item.context)}</span>` : ''}</p>${item.big ? `<p class="rx-figure"><strong>${e(item.big)}</strong><span>${e(item.label)}</span></p>` : ''}${item.details.length ? `<ul class="rx-details">${item.details.map(d => `<li>${e(d)}</li>`).join('')}</ul>` : ''}${cta(item)}</div>${item.id === 'artisan' ? `<div class="rx-art rx-art--lead">${fan(item)}${art(item).replace(/^<div class="rx-art">/, '<div class="rx-art rx-art--carousel">')}</div>` : art(item)}</article>`;
 
 // Fills the last slot of the two-column wall.
-const next = `<article class="rx-case rx-case--next"><p>Your brand could be <em>next.</em></p><a class="rx-cta" href="#contact">Work with us <span aria-hidden="true">→</span></a></article>`;
+const next = `<article class="rx-case rx-case--next"><p><span>Your brand</span> <span>could be <em>next.</em></span></p><a class="rx-cta" href="#contact">Work with us <span aria-hidden="true">→</span></a></article>`;
 // Phones show the first nine cases; v2-interactions.js folds the rest behind this button.
 const seeMore = `<button type="button" class="rx-see-more" data-rx-more aria-expanded="false" aria-controls="rx-grid" hidden>See more case studies <span aria-hidden="true">↓</span></button>`;
 
