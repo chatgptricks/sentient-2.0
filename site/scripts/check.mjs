@@ -27,9 +27,10 @@ const originalWork = selectedWork(originalPages['/']);
 assert.ok(originalWork, 'V1 Selected work exists');
 // Since Louis's Round 2 (2026-12-02), Home shows every case study as one wall, without the old 330K/605K cards.
 const promotedWork = selectedWork(routeHtml.get('/'));
-const { receiptCases } = await import('../src/receipts-wall.mjs');
+const { receiptCases, moreCases } = await import('../src/receipts-wall.mjs');
 assert.ok(promotedWork && receiptCases.every(item => promotedWork.includes(`rx-case--${item.id}`)) && !/InVideo|330,043|605,574|Selected work|Good work gets noticed/i.test(promotedWork), 'Home shows every case study in The receipts');
 for (const item of receiptCases) for (const s of item.shots) await stat(resolve(root, 'public', s.img.slice(1)));
+for (const item of moreCases) { assert.ok(promotedWork.includes(`rx-mini--${item.id}`), `Home shows ${item.client}`); await stat(resolve(root, 'public', item.shot.img.slice(1))); }
 for (const route of routes) {
   const version = routeHtml.get(route);
   assert.match(version, /data-version="v2"/);

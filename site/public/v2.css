@@ -818,3 +818,28 @@ label:has(> .lx-tab-date) { align-content: start; }
   .contact-section--gate .form-fields .form-row { grid-template-columns: minmax(0, 1fr); }
   .contact-section--gate .contact-copy > .call-trust span { width: 100%; }
 }
+
+/* 2026-12-16 · Louis's extra case studies: compact cards under the big ones. Side-scrolling strip on phones. */
+.rx-more { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.rx-mini { display: flex; flex-direction: column; min-width: 0; border: 1px solid #d5eea21f; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #161d13, #10150d); transition: transform .25s ease, border-color .25s ease; }
+.rx-mini:hover { transform: translateY(-4px); border-color: #d0ff0066; }
+.rx-mini .rx-slide { flex: none; background: #050605; }
+.rx-mini-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 20px 20px 22px; }
+.rx-mini .rx-client { display: grid; gap: 4px; margin: 0 0 16px; }
+.rx-mini .rx-client b { font-size: 22px; }
+.rx-mini .rx-client span { font-size: 14px; }
+.rx-mini .rx-figure { margin-top: auto; }
+.rx-mini .rx-figure strong { font-size: clamp(44px, 4vw, 60px); }
+.rx-mini .rx-figure span { font-size: 16px; line-height: 1.3; }
+.rx-mini-detail { margin: 10px 0 0; color: #c7d2bb; font-size: 14px; }
+.rx-mini-detail::before { content: '↗ '; color: var(--acid); }
+.rx-mini--next { justify-content: center; align-items: flex-start; gap: 24px; padding: 28px; background: radial-gradient(ellipse at 0 0, #baff0026, transparent 65%), linear-gradient(180deg, #161d13, #10150d); }
+.rx-mini--next p { margin: 0; font: 900 clamp(28px, 2.5vw, 38px)/1.02 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
+.rx-mini--next em { font-style: normal; color: var(--acid); }
+.rx-mini--next .rx-cta { margin: 0; }
+@media (max-width: 1100px) { .rx-more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .rx-more { display: flex; gap: 14px; margin-inline: -20px; padding: 4px 20px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .rx-more::-webkit-scrollbar { display: none; }
+  .rx-mini { flex: 0 0 min(74vw, 290px); scroll-snap-align: start; }
+}
