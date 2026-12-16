@@ -832,3 +832,16 @@ label:has(> .lx-tab-date) { align-content: start; }
   .rx-grid.is-folded > .rx-case:nth-child(n+10) { display: none; }
   .rx-see-more:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; margin-top: 26px; border: 1px solid #d0ff0066; border-radius: 999px; background: #baff0012; color: var(--acid); font: 700 16px var(--font); cursor: pointer; }
 }
+
+/* 2026-12-16 · Viral: six launches in the tabs (two rows of three). Growth: the extra campaigns fold behind See more. */
+#lx-tab-opera:checked ~ .lx-tabs label[for="lx-tab-opera"], #lx-tab-clickup:checked ~ .lx-tabs label[for="lx-tab-clickup"], #lx-tab-air:checked ~ .lx-tabs label[for="lx-tab-air"] { color: #f2f5ea; background: linear-gradient(180deg, transparent, #d0ff000d); }
+#lx-tab-opera:checked ~ .lx-tabs label[for="lx-tab-opera"]::after, #lx-tab-clickup:checked ~ .lx-tabs label[for="lx-tab-clickup"]::after, #lx-tab-air:checked ~ .lx-tabs label[for="lx-tab-air"]::after { transform: scaleX(1); }
+#lx-tab-opera:checked ~ .lx-tabs label[for="lx-tab-opera"] small, #lx-tab-clickup:checked ~ .lx-tabs label[for="lx-tab-clickup"] small, #lx-tab-air:checked ~ .lx-tabs label[for="lx-tab-air"] small { color: var(--acid); }
+#lx-tab-opera:checked ~ .lx-tabs label[for="lx-tab-opera"] .lx-tab-date, #lx-tab-clickup:checked ~ .lx-tabs label[for="lx-tab-clickup"] .lx-tab-date, #lx-tab-air:checked ~ .lx-tabs label[for="lx-tab-air"] .lx-tab-date { background: var(--acid); border-color: var(--acid); color: #0b0c09; }
+#lx-tab-opera:focus-visible ~ .lx-tabs label[for="lx-tab-opera"], #lx-tab-clickup:focus-visible ~ .lx-tabs label[for="lx-tab-clickup"], #lx-tab-air:focus-visible ~ .lx-tabs label[for="lx-tab-air"] { outline: 2px solid var(--acid); outline-offset: -4px; }
+#lx-tab-opera:checked ~ .lx-case-panels #case-opera, #lx-tab-clickup:checked ~ .lx-case-panels #case-clickup, #lx-tab-air:checked ~ .lx-case-panels #case-air { display: flex; animation: lx-panel-in .45s ease both; }
+.lx-tabs label:nth-child(n+4) { border-top: 1px solid var(--surface-line); }
+.lx-tabs label:nth-child(4) { border-left: 0; }
+.gx-results.is-folded > .gx-result:nth-child(n+6) { display: none; }
+.gx-see-more:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; margin-top: clamp(36px, 4vw, 56px); border: 1px solid #d0ff0066; border-radius: 999px; background: #baff0012; color: var(--acid); font: 700 17px var(--font); cursor: pointer; }
+.gx-see-more:hover { background: #baff0024; }

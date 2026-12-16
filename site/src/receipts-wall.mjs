@@ -76,6 +76,6 @@ const card = item => `<article class="rx-case rx-case--${item.id} rx-case--svc-$
 // Fills the last slot of the two-column wall.
 const next = `<article class="rx-case rx-case--next"><p><span>Your brand</span> <span>could be <em>next.</em></span></p><a class="rx-cta" href="#contact">Work with us <span aria-hidden="true">→</span></a></article>`;
 // Phones show the first nine cases; v2-interactions.js folds the rest behind this button.
-const seeMore = `<button type="button" class="rx-see-more" data-rx-more aria-expanded="false" aria-controls="rx-grid" hidden>See more case studies <span aria-hidden="true">↓</span></button>`;
+const seeMore = `<button type="button" class="rx-see-more" data-rx-more="9" aria-expanded="false" aria-controls="rx-grid" hidden>See more case studies <span aria-hidden="true">↓</span></button>`;
 
 export const receiptsWall = () => `<section class="rx-wall shell" id="work" aria-labelledby="rx-title"><h2 id="rx-title" data-reveal>The <em class="type-accent">receipts.</em></h2><div class="rx-grid" id="rx-grid">${receiptCases.map(card).join('')}${next}</div>${seeMore}</section>`;

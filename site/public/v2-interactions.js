@@ -207,16 +207,15 @@ for (const track of document.querySelectorAll('[data-rx-track]')) {
   sync();
 }
 
-// Receipts on phones: the first nine cases, then "See more" opens the rest. CSS ignores the fold on wider screens.
-const rxMore = document.querySelector('[data-rx-more]');
-if (rxMore) {
-  const grid = document.getElementById('rx-grid');
-  grid.classList.add('is-folded');
-  rxMore.hidden = false;
-  rxMore.addEventListener('click', () => {
-    grid.classList.remove('is-folded');
-    rxMore.setAttribute('aria-expanded', 'true');
-    rxMore.hidden = true;
-    grid.children[9]?.querySelector('a')?.focus({ preventScroll: true });
+// "See more": Home folds its cases on phones after the ninth (CSS ignores it on wider screens); Growth folds its results after the fifth.
+for (const more of document.querySelectorAll('[data-rx-more]')) {
+  const list = document.getElementById(more.getAttribute('aria-controls'));
+  list.classList.add('is-folded');
+  more.hidden = false;
+  more.addEventListener('click', () => {
+    list.classList.remove('is-folded');
+    more.setAttribute('aria-expanded', 'true');
+    more.hidden = true;
+    list.children[Number(more.dataset.rxMore)]?.querySelector('a')?.focus({ preventScroll: true });
   });
 }

@@ -25,6 +25,8 @@ const heroActions = deckLabel => `<div class="sx-hero-actions">${bookCall()}<a c
 // LinkedIn figure reported by Decart; Magic Patterns from its launch report
 // (launch.json: founder post plus network quote posts on X).
 // Sign-ups per client: Louis Gleeson's website feedback, 2026-11-13.
+// Opera, ClickUp and Air: Louis's "Case Studies for the Website" (2026-12-16); views are the public
+// counts of each launch post read on 2026-12-16 (3,988,647 / 3,938,603 / 619,958). Ordered by views.
 const launchCases = [
   { id: 'lotus', month: 'Feb 2026', client: 'Lotus AI', meta: 'Funding announcement · Feb 2026', lead: '8.4M', label: 'views across X and LinkedIn',
     standout: ['50,000+', 'sign-ups'], stats: ['7.4M views on X', '1M views on LinkedIn'],
@@ -36,14 +38,23 @@ const launchCases = [
     about: 'Decart launched Lucy 2.5, its live AI model that edits video in real time. Creators and media accounts quoted and shared the launch across X and LinkedIn.',
     x: { img: '/assets/v2/launch/decart.png', url: 'https://x.com/DecartAI/status/2077801728213156044', alt: 'Decart introducing Lucy 2.5 on X' },
     li: { img: '/assets/v2/launch/li_decart.png', url: 'https://www.linkedin.com/posts/kfir-aberman-502703131_today-at-decart-were-introducing-lucy-ugcPost-7483894835591004160-rlkk/', alt: 'The Lucy 2.5 launch on LinkedIn' } },
+  { id: 'opera', month: 'May 2026', client: 'Opera', meta: 'Opera Neon launch · May 2026', lead: '3.9M', label: 'views on the launch post',
+    about: 'Opera launched Neon’s native MCP and CLI connectors, which let AI agents work inside your browser session. We amplified the launch post on X.',
+    x: { img: '/assets/v2/launch/opera.jpg', w: 720, h: 900, url: 'https://x.com/nxtopera/status/2055274776013226078', alt: 'Opera launching Opera Neon on X' } },
+  { id: 'clickup', month: 'Jun 2026', client: 'ClickUp', meta: 'Brain² launch · Jun 2026', lead: '3.9M', label: 'views on the launch post',
+    about: 'Zeb Evans, ClickUp’s founder and CEO, launched Brain², an AI that works with your company’s context. We amplified his post on X.',
+    x: { img: '/assets/v2/launch/clickup.jpg', w: 720, h: 900, url: 'https://x.com/DJ_CURFEW/status/2069499429292568919', alt: 'Zeb Evans’ ClickUp launch post on X' } },
   { id: 'magic', month: 'Oct 2026', client: 'Magic Patterns', meta: 'MagicOS launch · Oct 2026', lead: '1.3M+', label: 'views on X across the launch',
     standout: ['390×', 'the founder’s usual post views'], stats: ['72 creator quote posts', 'Amplified on X and LinkedIn'],
     about: 'Alex Danilowicz launched MagicOS, a canvas where designers and AI agents work together. 72 creators quoted his post in coordinated waves.',
     x: { img: '/assets/v2/launch/alex.png', url: 'https://x.com/alexdanilowicz/status/2110030443466940671', alt: 'Alex Danilowicz launching MagicOS on X' },
     li: { img: '/assets/v2/launch/li_alex.png', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7515795582733672448/', alt: 'The MagicOS launch on LinkedIn' } },
+  { id: 'air', month: 'Mar 2026', client: 'Air', meta: 'Air Canvas launch · Mar 2026', lead: '620K', label: 'views on the launch post',
+    about: 'Air launched Air Canvas, a platform that turns one approved design into thousands. We amplified the launch post on X.',
+    x: { img: '/assets/v2/launch/air.jpg', w: 720, h: 900, url: 'https://x.com/airHQ/status/2036442988226945492', alt: 'Air introducing Air Canvas on X' } },
 ];
 
-const launchCase = item => `<article class="lx-case" id="case-${item.id}"><div class="lx-case-media"><a class="lx-shot lx-shot--li" href="${e(item.li.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${e(item.client)} post on LinkedIn"><img src="${e(item.li.img)}" alt="${e(item.li.alt)}" width="616" height="585" loading="lazy"><span>LinkedIn</span></a><a class="lx-shot lx-shot--x" href="${e(item.x.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${e(item.client)} post on X"><img src="${e(item.x.img)}" alt="${e(item.x.alt)}" width="568" height="696" loading="lazy"><span>X</span></a></div><div class="lx-case-copy"><span class="eyebrow">${e(item.meta)}</span><h3>${e(item.client)}</h3><p class="lx-case-about">${e(item.about)}</p><p class="sx-figure"><strong>${e(item.lead)}</strong><span>${e(item.label)}</span></p><p class="lx-standout"><strong>${e(item.standout[0])}</strong><span>${e(item.standout[1])}</span></p><ul>${item.stats.map(stat => `<li>${e(stat)}</li>`).join('')}</ul></div></article>`;
+const launchCase = item => `<article class="lx-case" id="case-${item.id}"><div class="lx-case-media">${item.li ? `<a class="lx-shot lx-shot--li" href="${e(item.li.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${e(item.client)} post on LinkedIn"><img src="${e(item.li.img)}" alt="${e(item.li.alt)}" width="616" height="585" loading="lazy"><span>LinkedIn</span></a>` : ''}<a class="lx-shot lx-shot--x" href="${e(item.x.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${e(item.client)} post on X"><img src="${e(item.x.img)}" alt="${e(item.x.alt)}" width="${item.x.w || 568}" height="${item.x.h || 696}" loading="lazy"><span>X</span></a></div><div class="lx-case-copy"><span class="eyebrow">${e(item.meta)}</span><h3>${e(item.client)}</h3><p class="lx-case-about">${e(item.about)}</p><p class="sx-figure"><strong>${e(item.lead)}</strong><span>${e(item.label)}</span></p>${item.standout ? `<p class="lx-standout"><strong>${e(item.standout[0])}</strong><span>${e(item.standout[1])}</span></p>` : ''}${item.stats ? `<ul>${item.stats.map(stat => `<li>${e(stat)}</li>`).join('')}</ul>` : ''}</div></article>`;
 
 // Clients as a row of tabs: choosing one opens its case below (CSS only, no script).
 const launchProof = () => `<div class="lx-proof">${launchCases.map((item, index) => `<input type="radio" name="lx-case" id="lx-tab-${item.id}"${index === 0 ? ' checked' : ''}>`).join('')}<div class="lx-tabs" role="group" aria-label="Choose a launch">${launchCases.map(item => `<label for="lx-tab-${item.id}"><em class="lx-tab-date">${e(item.month)}</em><span>${e(item.client)}</span><small>${e(item.lead)} views</small></label>`).join('')}</div><div class="lx-case-panels">${launchCases.map(launchCase).join('')}</div></div>`;
@@ -60,6 +71,13 @@ const xPosts = [
     text: 'Meet Lucy 2.5, our most advanced Live AI model yet. Lucy edits videos in realtime, now with more capabilities and greater control.', counts: ['414', '745', '3.6K', '4.8M'] },
   { name: 'Alex Danilowicz', handle: 'alexdanilowicz', avatar: `${W}alex-avatar.jpg`, date: 'Oct 13, 2026', url: 'https://x.com/alexdanilowicz/status/2110030443466940671', media: `${W}alex-media.jpg`,
     text: 'Today we’re launching MagicOS. And we’ve come to the conclusion that designers are NOT getting replaced.', counts: ['158', '309', '1K', '465.9K'] },
+  // Opera, ClickUp and Air: text and counts read from the public posts, 2026-12-16 (reposts include quotes, as X shows them).
+  { name: 'Next Opera', handle: 'nxtopera', avatar: `${W}opera-avatar.jpg`, date: 'May 15, 2026', url: 'https://x.com/nxtopera/status/2055274776013226078', media: `${W}opera-media.jpg`,
+    text: 'AI models are already good enough. The workflow isn’t. Opera Neon changes that forever.', counts: ['32', '68', '510', '3.9M'] },
+  { name: 'Zeb Evans', handle: 'DJ_CURFEW', avatar: `${W}clickup-avatar.jpg`, date: 'Jun 23, 2026', url: 'https://x.com/DJ_CURFEW/status/2069499429292568919', media: `${W}clickup-media.jpg`,
+    text: 'The 100x org went viral. Half the internet hated it. The other half was curious.', counts: ['160', '332', '955', '3.9M'] },
+  { name: 'Air', handle: 'airHQ', avatar: `${W}air-avatar.jpg`, date: 'Mar 24, 2026', url: 'https://x.com/airHQ/status/2036442988226945492', media: `${W}air-media.jpg`,
+    text: 'Introducing Air Canvas. Because to Air is human.', counts: ['11', '60', '204', '619.9K'] },
   { name: 'Out of Context Human Race', handle: 'NoContextHumans', avatar: '/assets/v2/launch/avatars/NoContextHumans.jpg', date: 'Oct 13, 2026', url: 'https://x.com/NoContextHumans/status/2110038968393924609', media: `${W}nocontext-media.jpg`,
     text: 'designers after moving a button 2px with their voice @magicpatterns', quote: 'alexdanilowicz', counts: ['1', '1', '18', '45.2K'] },
   { name: 'Adam | AI Tools & News', handle: 'heyadam_ai', avatar: '/assets/v2/launch/avatars/heyadam_ai.jpg', date: 'Oct 13, 2026', url: 'https://x.com/heyadam_ai/status/2110210572029677828', media: `${W}heyadam-media.jpg`,
@@ -160,10 +178,25 @@ const igPosts = {
   Db6ahVGsMuC: ['sergioprompts', 97427, 287, 'Aug 11, 2026', '🤯💍 Este podría ser uno de los regalos de boda más increíbles que hemos visto. Los amigos del novio utilizaron Higgsfield.ai.'],
   DOuYM9JjZYB: ['chatgptricks', 50670, 1049, 'Sep 18, 2025', 'Meta just turned Ray-Bans into a smartphone. At Meta Connect 2025, @zuck unveiled the Meta Ray-Ban Display.'],
   DEFL6xaRn_E: ['chatgptricks', 31678, 3883, 'Dec 27, 2024', '@nextool.ai is your ultimate AI tools hub, find and rank the best AI tools in one place.'],
-  DEuYlr2ATV8: ['chatgptricks', 23555, 7532, 'Jan 12, 2025', 'Meet Wegic, your all-in-one website team. Just chat with it like you would with ChatGPT, and Wegic will build your site.'],
+  DEuYlr2ATV8: ['chatgptricks', 23263, 7532, 'Jan 12, 2025', 'Meet Wegic, your all-in-one website team. Just chat with it like you would with ChatGPT, and Wegic will build your site.'],
   DO0aKHUgCdV: ['chatgptricks', 21343, 537, 'Sep 20, 2025', 'The iPhone moment for smart glasses? Less than 48 hours ago, Meta unveiled the $799 Ray-Ban Display glasses.'],
   DcUQdVJgIbd: ['tecnologia', 14451, 249, 'Aug 21, 2026', 'Oreate Agent hace en una noche lo que a un equipo le toma toda una semana.'],
   DPklpEngMSC: ['chatgptricks', 18901, 181, 'Oct 9, 2025', 'Cristiano Ronaldo just used AI for his speech! At the Prestige Globe Awards, Ronaldo said he used Perplexity AI to prep his remarks.'],
+  // Louis's extra case studies (2026-12-16): same likes as Home where the post is shown there, SentientDash for the rest.
+  DC9MhMoxD_A: ['chatgptricks', 4489, 1537, 'Nov 29, 2024', 'An AI web designer & developer by your side.'],
+  DNncUZ3AWod: ['chatgptricks', 3738, 1888, 'Aug 21, 2025', 'Wegic is your full AI website team.'],
+  DR3DngDjIDQ: ['artificialntellligence', 2682, 1334, 'Dec 4, 2025', 'NLPearl has taken a $500-billion-a-year call-center industry and transformed it.'],
+  DTt1DvUAPfb: ['chatgptricks', 3155, 1865, 'Jan 19, 2026', '@nlpearl is building AI phone agents for the global call center industry.'],
+  CxGdrjdA2I1: ['chatgptricks', 7524, 253, 'Sep 12, 2023', 'NLPearl.AI is the true AI killer app for sales on the phone! 🤖'],
+  DEcky4ngHFt: ['chatgptricks', 21706, 186, 'Jan 5, 2025', 'Face Expression is now available in @ltx.studio'],
+  DG5qZa7AJFY: ['chatgptricks', 3331, 258, 'Mar 7, 2025', 'Composition is now available in @ltx.studio'],
+  DKCzDjYIx6K: ['planet.ai_', 433, 50, 'May 24, 2025', '@ltx.studio has been game changing for our AI image & video creation'],
+  DYm6gGLjuXb: ['artificialntellligence', 624, 43, 'May 21, 2026', 'You can now make a full movie from your phone or laptop.'],
+  DSdAxnrDhpB: ['artificialntellligence', 712, 54, 'Dec 19, 2025', '@imagineartofficial just dropped Alibaba’s open-source WAN 2.6'],
+  'DTlfipHj-at': ['artificialntellligence', 294, 32, 'Jan 16, 2026', '@imagineartofficial just dropped ImagineArt 1.5 Pro'],
+  DN3W66hwLkb: ['chatgptricks', 9262, 2141, 'Aug 27, 2025', '@syncdotso just dropped lipsync-2-pro.'],
+  DPpTKY8gArZ: ['chatgptricks', 3067, 1728, 'Oct 10, 2025', '@syncdotso just launched Lipsync-2-Pro.'],
+  DO97BRfjBpG: ['artificialntellligence', 1645, 155, 'Sep 24, 2025', '@syncdotso just dropped lipsync-2-pro.'],
   DZV5fOZnQJU: ['artificialntellligence', 8819, 879, 'Jun 8, 2026', 'Minecraft just got insane. @higgsfield.ai added an AI-powered building mod to Minecraft.'],
 };
 const n = value => value.toLocaleString('en-US');
@@ -182,11 +215,18 @@ const growthResults = [
   { brand: 'Higgsfield', logo: 'higgsfield', big: '150M+', label: 'views', shots: ['DWl7nJhjZgh', 'DeZ7YfHJsoC', 'DdZz14knWs5'] },
   { brand: 'OpenAI', logo: 'openai', big: '15M+', label: 'views through partnerships', shots: ['DJ_sxdnAa40', 'DNlYktOp8R3', 'DMI1FPEvsps'] },
   { brand: 'Abacus', logo: 'abacus', big: '50M+', label: 'views', shots: ['DJWvGUITmGI', 'DG3NY12vVW8', 'DVh2jCkgHFC'] },
+  // Louis's "Case Studies for the Website" (2026-12-16); figures and sources as in receipts-wall.mjs.
+  // Wetracked and Polymarket stay on Home only until Louis sends a post and a confirmed figure.
+  { brand: 'Wegic', logo: 'wegic', big: '10x', label: 'ROI from a single post', shots: ['DEuYlr2ATV8', 'DC9MhMoxD_A', 'DNncUZ3AWod'] },
+  { brand: 'NL Pearl', logo: 'nlpearl', ext: 'svg', big: '700%', label: 'ROI from a single campaign', shots: ['DR3DngDjIDQ', 'CxGdrjdA2I1', 'DTt1DvUAPfb'] },
+  { brand: 'LTX Studio', logo: 'ltx-studio', big: '545K+', label: 'plays on one reel', shots: ['DEcky4ngHFt', 'DG5qZa7AJFY', 'DKCzDjYIx6K'] },
+  { brand: 'ImagineArt', logo: 'imagineart', ext: 'svg', big: '57', label: 'posts across 19+ network pages', shots: ['DYm6gGLjuXb', 'DSdAxnrDhpB', 'DTlfipHj-at'] },
+  { brand: 'Sync.so', logo: 'sync', ext: 'svg', big: '14K+', label: 'likes across 4 posts', shots: ['DN3W66hwLkb', 'DPpTKY8gArZ', 'DO97BRfjBpG'] },
 ];
-const resultColumn = item => `<article class="gx-result"><div class="gx-result-brand"><img src="/assets/clients/trusted/${item.logo}.png" alt="${e(item.brand)}" height="40" loading="lazy"><p class="sx-figure"><strong>${e(item.big)}</strong><span>${e(item.label)}</span></p></div><div class="gx-result-posts">${item.shots.map(code => igCard(code, `/assets/v2/growth/posts/${code}.jpg`)).join('')}</div></article>`;
+const resultColumn = item => `<article class="gx-result"><div class="gx-result-brand"><img src="/assets/clients/trusted/${item.logo}.${item.ext || 'png'}" alt="${e(item.brand)}" height="40" loading="lazy"><p class="sx-figure"><strong>${e(item.big)}</strong><span>${e(item.label)}</span></p></div><div class="gx-result-posts">${item.shots.map(code => igCard(code, `/assets/v2/growth/posts/${code}.jpg`)).join('')}</div></article>`;
 
 // More campaign posts across our pages: the site's campaign pool (network-post-fallback.mjs).
-const wallCodes = ['Db6ahVGsMuC', 'DOuYM9JjZYB', 'DEFL6xaRn_E', 'DEuYlr2ATV8', 'DO0aKHUgCdV', 'DcUQdVJgIbd', 'DPklpEngMSC', 'DZV5fOZnQJU'];
+const wallCodes = ['Db6ahVGsMuC', 'DOuYM9JjZYB', 'DEFL6xaRn_E', 'DO0aKHUgCdV', 'DcUQdVJgIbd', 'DPklpEngMSC', 'DZV5fOZnQJU'];
 const growthWall = () => `<div class="gx-wall-head"><h3 class="gx-wall-title">More from <em class="type-accent">our pages.</em></h3></div><div class="sx-marquee gx-wall-marquee" data-marquee aria-label="More campaign posts from our pages"><ul class="sx-marquee-track">${wallCodes.map(code => {
   const post = fallbackCampaignPosts.find(item => item.shortcode === code);
   if (!post) throw new Error(`Growth wall post missing: ${code}`);
@@ -212,7 +252,7 @@ export function renderGrowthPage(contact) {
   + `<section class="sx-section sx-section--panel" id="growth-network" aria-labelledby="growth-network-title"><div class="shell">${heading('OUR AUDIENCE', 'Pages people', 'chose to follow.', '', 'growth-network-title').replace('<br>', ' ') /* one line (Sergio, 2026-12-09) */}<div class="gx-figures"><div><strong>30M+</strong><h3>Owned followers</h3><p>Across Sentient’s own pages in AI, tech and business.</p></div><div><strong>1B+</strong><h3>Partner followers</h3><p>Across partner accounts on Instagram, X and LinkedIn.</p></div></div><div class="sx-marquee v2-owned-marquee" data-marquee aria-label="Our Instagram network"><ul class="sx-marquee-track v2-owned-accounts">${[...fallbackAccounts].sort((x, y) => (y.followerCount || 0) - (x.followerCount || 0)).map(account => `<li>${renderAccountCards([account])}</li>`).join('')}</ul></div></div></section>`
   + `<section class="sx-section shell" id="growth-results" aria-labelledby="growth-results-title">`
   + `<article class="gx-case"><div class="gx-case-copy"><span class="eyebrow">RESULTS</span><h2 class="gx-case-title" id="growth-results-title"><em>Proof.</em></h2><span class="eyebrow gx-case-eyebrow">ARTISAN · “STOP HIRING HUMANS”</span><h3>One line that got San Francisco talking.</h3><dl class="gx-narrative-figures"><div><dt>1B+</dt><dd>Impressions</dd></div><div><dt>$2M+</dt><dd>New ARR</dd></div><div><dt>5→70%</dt><dd>Brand recognition in SF</dd></div></dl></div><div class="gx-narrative-art"><img class="gx-behind gx-behind--l" src="/assets/v2/growth/posts/DZIiYdvHWXh.jpg" alt="" width="720" height="900" loading="lazy"><img class="gx-behind gx-behind--r" src="/assets/v2/growth/posts/DW4v0-egL6A.jpg" alt="" width="720" height="900" loading="lazy"><a class="gx-ig-card" href="https://www.instagram.com/p/DD6x4v4xHyn/" target="_blank" rel="noopener noreferrer"><span class="gx-ig-head"><img src="/assets/universe/avatar-chatgptricks.jpg" alt="" width="28" height="28">chatgptricks</span><img src="/assets/DD6x4v4xHyn.jpg" alt="@chatgptricks post: “Stop Hiring Humans” ads cover San Francisco streets" width="720" height="900" loading="lazy"><span class="gx-ig-foot"><b>10.9K likes</b> · 495 comments <span>Open post ${arrow}</span></span></a></div></article>`
-  + `<div class="gx-results">${growthResults.map(resultColumn).join('')}</div>`
+  + `<div class="gx-results" id="gx-results">${growthResults.map(resultColumn).join('')}</div><button type="button" class="rx-see-more gx-see-more" data-rx-more="5" aria-expanded="false" aria-controls="gx-results" hidden>See more campaigns <span aria-hidden="true">↓</span></button>`
   + `<div class="gx-wall">${growthWall()}</div></section>`
   + `<section class="sx-section shell" id="growth-approach" aria-labelledby="growth-approach-title">${heading('OUR APPROACH', 'Pick. Publish.', 'Scale the winners.', '', 'growth-approach-title').replace('<br>', ' ') /* one line (Sergio, 2026-12-09) */}${growthFlow()}</section>`
   + `<section class="sx-section shell" id="growth-cpm" aria-labelledby="growth-cpm-title"><div class="gx-deal"><span class="gx-deal-sticker">CPM benchmark</span><h2 id="growth-cpm-title">A CPM agreed<br><em>before launch.</em></h2><div class="gx-deal-row"><div class="gx-deal-card"><span class="gx-deal-step">01</span><strong>Your investment</strong><p>The budget for the campaign.</p></div><span class="gx-deal-op" aria-hidden="true">+</span><div class="gx-deal-card"><span class="gx-deal-step">02</span><strong>Minimum impressions</strong><p>Guaranteed across our pages.</p></div><span class="gx-deal-op" aria-hidden="true">=</span><div class="gx-deal-card gx-deal-card--cpm"><span class="gx-deal-seal">Agreed before launch</span><strong class="gx-deal-cpm">CPM</strong><p>Fixed up front. You know what your budget buys.</p></div></div>${bookCall()}</div></section>`
